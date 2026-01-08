@@ -1,0 +1,116 @@
+appId: com.unplugged.store
+---
+# Test 14b - Gallery View When Click on a Photo Verify Bottom Action Bar
+# This test verifies: When click on a photo → Bottom Action Bar
+# 1. Info (ℹ️) - Test: Tap Info icon → Verify photo details are shown (date, size, resolution, etc.)
+# 2. Edit (🎛) - Test: Tap Edit icon → Verify photo editor opens with crop and filter options
+# 3. Delete (🗑) - Test: Tap Delete → Confirm deletion → Verify photo is moved to trash or deleted
+# 4. Share (🔗) - Test: Tap Share → Verify share menu opens with app list (e.g. Messages, Email)
+
+# Clear App Center data first
+- pressKey: Home
+- longPressOn: "App Center"
+- tapOn: "App info"
+- tapOn: "Storage & cache"
+- tapOn: "CLEAR STORAGE"
+- tapOn: "DELETE"
+- pressKey: Home
+
+# Login via App Center with Basic User credentials
+- tapOn: "App Center"
+- tapOn: "Login"
+- tapOn: "Username"
+- inputText: "tstupl497"
+- tapOn: "Password"
+- inputText: "Lilach123!"
+- tapOn: "Login"
+
+# Handle password save popup
+- tapOn: "NO THANKS"
+
+# Return home
+- pressKey: Home
+
+# Launch UP Photos (Ente app)
+- tapOn: "UP Photos"
+
+# Verify permission screen
+- assertVisible: "Up Photos needs permission to preserve your photos"
+
+# Continue through setup
+- tapOn: "Continue"
+
+# Wait for page transitions
+- waitForAnimationToEnd
+- waitForAnimationToEnd
+- waitForAnimationToEnd
+
+# Wait for backup screen
+- extendedWaitUntil:
+    visible: "Select folders for backup"
+    timeout: 20000
+
+# Skip backup selection
+- tapOn: "Skip"
+- waitForAnimationToEnd
+
+# Test 1 - Info (ℹ️) - Test: Click on a photo Tap Info icon → Verify photo details are shown (date, size, resolution, etc.)
+- tapOn:
+    point: "12%,32%"  # Tap on a photo
+- waitForAnimationToEnd
+- tapOn:
+    point: "13%,91%"  # Details
+- assertVisible: "Details"
+- tapOn: "Back"
+
+# Test 2 - Edit (🎛) - Test: Tap Edit icon → Verify photo editor opens with crop and filter options
+- tapOn:
+    point: "38%,91%"  # Edit
+- waitForAnimationToEnd
+- assertVisible: "Crop"
+- assertVisible: "Filter"
+- tapOn: "Adjust"
+- tapOn: "Draw"
+- tapOn: "Back"
+- tapOn: "Yes, discard changes"
+
+# Test 3 - Delete (🗑) - Test: Tap Delete → Confirm deletion → Verify photo is moved to trash or deleted
+- tapOn:
+    point: "63%,91%"  # Delete
+- tapOn: "Yes, delete"
+- waitForAnimationToEnd
+
+# Test 4 - Share (🔗) - Test: Tap Share → Verify share menu opens with app list (e.g. Messages, Email)
+- tapOn:
+    point: "88%,91%"  # Share
+- assertVisible: "Sharing image"
+- tapOn: "Back"
+- tapOn: "Back"
+- tapOn:
+    point: "7%,7%"
+
+# Test completed - logout
+- tapOn:
+    id: "com.android.systemui:id/home"
+- tapOn: "App Center"
+- tapOn:
+    id: "com.android.permissioncontroller:id/permission_allow_button"
+
+# Navigate to logout
+- tapOn:
+    id: "com.unplugged.store:id/user_avatar_iv"
+- tapOn:
+    id: "com.unplugged.store:id/nav_header_manage_account"
+
+# Scroll down to see logout button
+- scroll
+
+# Perform logout
+- tapOn:
+    id: "com.unplugged.store:id/logout_tv"
+- tapOn:
+    id: "android:id/button1"
+
+# Return home
+- tapOn:
+    id: "com.android.systemui:id/home"

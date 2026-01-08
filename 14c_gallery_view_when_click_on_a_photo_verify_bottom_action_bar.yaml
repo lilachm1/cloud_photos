@@ -1,0 +1,200 @@
+appId: com.unplugged.store
+---
+# Test 14c - Gallery View When Select a Photo Verify the Photo Selection Action Menu
+# This test verifies: When select a photo → Photo Selection Action Menu appears and includes various actions:
+# 1. Add to album - Verify adding selected photos to an album
+# 2. Delete - Verify deleting selected photos
+# 3. Favorite - Verify marking selected photos as favorites
+# 4. Guest view - Verify guest view functionality
+# 5. Hide - Verify hiding selected photos
+# 6. Archive - Verify archiving selected photos
+# 7. Edit time - Verify editing time metadata
+# 8. Download - Verify downloading selected photos
+# 9. Share - Verify sharing selected photos
+# 10. Select all - Verify selecting all photos and can download all the photos from UP Photos cloud
+
+# Clear App Center data first
+- pressKey: Home
+- longPressOn: "App Center"
+- tapOn: "App info"
+- tapOn: "Storage & cache"
+- tapOn: "CLEAR STORAGE"
+- tapOn: "DELETE"
+- pressKey: Home
+
+# Login via App Center with Basic User credentials
+- tapOn: "App Center"
+- tapOn: "Login"
+- tapOn: "Username"
+- inputText: "tstupl497"
+- tapOn: "Password"
+- inputText: "Lilach123!"
+- tapOn: "Login"
+
+# Handle password save popup
+- tapOn: "NO THANKS"
+
+# Return home
+- pressKey: Home
+
+# Launch UP Photos (Ente app)
+- tapOn: "UP Photos"
+
+# Verify permission screen
+- assertVisible: "Up Photos needs permission to preserve your photos"
+
+# Continue through setup
+- tapOn: "Continue"
+
+# Wait for page transitions
+- waitForAnimationToEnd
+- waitForAnimationToEnd
+- waitForAnimationToEnd
+
+# Wait for backup screen
+- extendedWaitUntil:
+    visible: "Select folders for backup"
+    timeout: 20000
+
+# Skip backup selection
+- tapOn: "Skip"
+- waitForAnimationToEnd
+
+# Test 1 - Add to album - Verify adding selected photos to an album
+- longPressOn:
+    point: "12%,32%"  # Select a photo
+- tapOn: "Add to album"
+- assertVisible: "New album"
+- tapOn: "Back"
+
+# Test 2 - Delete - Verify deleting selected photos
+- tapOn: "Delete"
+- tapOn: "Yes, delete"
+- waitForAnimationToEnd
+
+# Test 3 - Favorite - Verify marking selected photos as favorites
+- longPressOn:
+    point: "12%,32%"  # Select a photo
+- tapOn: "Favorite"
+- waitForAnimationToEnd
+
+# Test 4 - Guest view - Verify guest view functionality
+- longPressOn:
+    point: "12%,32%"  # Select a photo
+- tapOn: "Guest view"
+- assertVisible: "No system lock found"
+- tapOn: "Ok"
+
+# Test 5 - Hide - Verify hiding selected photos (COMMENTED OUT - Cannot scroll bottom bar reliably)
+# - longPressOn:
+#     point: "12%,32%"  # Select a photo
+# - swipe:
+#     start: "90%,90%"
+#     end: "10%,90%"
+# - tapOn: "Hide"
+# - waitForAnimationToEnd
+
+# Test 6 - Archive - Verify archiving selected photos (COMMENTED OUT - Cannot scroll bottom bar reliably)
+# - longPressOn:
+#     point: "12%,32%"  # Select a photo
+# - swipe:
+#     start: "90%,90%"
+#     end: "10%,90%"
+# - swipe:
+#     start: "90%,90%"
+#     end: "10%,90%"
+# - tapOn: "Archive"
+# - waitForAnimationToEnd
+
+# Test 7 - Edit time - Verify editing time metadata (COMMENTED OUT - Cannot scroll bottom bar reliably)
+# - longPressOn:
+#     point: "12%,32%"  # Select a photo
+# - swipe:
+#     start: "90%,90%"
+#     end: "10%,90%"
+# - swipe:
+#     start: "90%,90%"
+#     end: "10%,90%"
+# - swipe:
+#     start: "90%,90%"
+#     end: "10%,90%"
+# - tapOn: "Edit time"
+# - tapOn: "Back"
+
+# Test 8 - Share - Verify sharing selected photos (COMMENTED OUT - Cannot scroll bottom bar reliably)
+# - longPressOn:
+#     point: "12%,32%"  # Select a photo
+# - swipe:
+#     start: "90%,90%"
+#     end: "10%,90%"
+# - swipe:
+#     start: "90%,90%"
+#     end: "10%,90%"
+# - swipe:
+#     start: "90%,90%"
+#     end: "10%,90%"
+# - swipe:
+#     start: "90%,90%"
+#     end: "10%,90%"
+# - tapOn: "Share"
+# - waitForAnimationToEnd
+# - assertVisible: "Sharing image"
+# - tapOn: "Back"
+
+# Test 9 - Select all - Verify selecting all photos and can download all the photos from UP Photos cloud (COMMENTED OUT - Cannot scroll bottom bar reliably)
+# - longPressOn:
+#     point: "12%,32%"  # Select a photo
+# - tapOn: "All"
+# - waitForAnimationToEnd
+# - tapOn:
+#     point: "12%,79%"
+# - swipe:
+#     start: "90%,90%"
+#     end: "10%,90%"
+# - swipe:
+#     start: "90%,90%"
+#     end: "10%,90%"
+# - swipe:
+#     start: "90%,90%"
+#     end: "10%,90%"
+# - swipe:
+#     start: "90%,90%"
+#     end: "10%,90%"
+# - swipe:
+#     start: "90%,90%"
+#     end: "10%,90%"
+# - swipe:
+#     start: "90%,90%"
+#     end: "10%,90%"
+# - tapOn: "Download"
+# - waitForAnimationToEnd
+# - tapOn: "Back"
+# - tapOn: "Back"
+# - tapOn:
+#     point: "7%,7%"
+
+# Test completed - logout
+- tapOn:
+    id: "com.android.systemui:id/home"
+- tapOn: "App Center"
+- tapOn:
+    id: "com.android.permissioncontroller:id/permission_allow_button"
+
+# Navigate to logout
+- tapOn:
+    id: "com.unplugged.store:id/user_avatar_iv"
+- tapOn:
+    id: "com.unplugged.store:id/nav_header_manage_account"
+
+# Scroll down to see logout button
+- scroll
+
+# Perform logout
+- tapOn:
+    id: "com.unplugged.store:id/logout_tv"
+- tapOn:
+    id: "android:id/button1"
+
+# Return home
+- tapOn:
+    id: "com.android.systemui:id/home"

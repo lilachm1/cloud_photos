@@ -1,0 +1,235 @@
+appId: com.unplugged.store
+---
+# Test 09: Grand Permission Pop Up In The First Login + Allow All
+# 
+# Grand Permission: This test verifies that on FIRST TIME login after app installation,
+# the permission page appears with all three options:
+# - Select photos and videos
+# - Allow all
+# - Don't allow
+#
+# The user clicks on Allow All and the test verifies that he can backup everything after granting permission
+#
+# Note: This screen only appears on first login with fresh app data
+
+# Clear UP Photos data first
+- swipe:
+    direction: UP
+- tapOn: "Search apps"
+- inputText: "settings"
+- longPressOn:
+    point: "8%,18%"
+- tapOn: "App Info"
+- tapOn: "Storage & cache"
+- tapOn: "CLEAR STORAGE"
+- tapOn: "DELETE"
+- tapOn:
+    point: "8%,18%"
+- tapOn: "Apps"
+- tapOn: "See all 95 apps"
+- tapOn: "Search"
+- tapOn: "Search…"
+- inputText: "up p"
+- tapOn:
+    point: "30%,18%"
+- tapOn: "Storage & cache"
+- tapOn: "CLEAR STORAGE"
+- tapOn: "DELETE"
+- pressKey: Home
+
+# Clear App Center data first
+- pressKey: Home
+- longPressOn: "App Center"
+- tapOn: "App info"
+- tapOn: "Storage & cache"
+- tapOn: "CLEAR STORAGE"
+- tapOn: "DELETE"
+- pressKey: Home
+
+# Login via App Center with Basic User credentials
+- tapOn: "App Center"
+- tapOn: "Login"
+- tapOn: "Username"
+- inputText: "tstupl535"
+- tapOn: "Password"
+- inputText: "Lilach123!"
+- tapOn: "Login"
+
+# Handle password save popup
+- tapOn: "NO THANKS"
+
+# Return home
+- pressKey: Home
+
+# Launch UP Photos (Ente app)
+- tapOn: "UP Photos"
+
+# Verify permission screen appears with message
+- assertVisible: "Up Photos needs permission to preserve your photos"
+
+# Continue to next permission screen
+- tapOn: "Continue"
+
+# Wait for Android permission dialog to fully load
+- waitForAnimationToEnd
+
+# Verify Android permission dialog
+- assertVisible:
+    id: "com.android.permissioncontroller:id/permission_icon"
+- assertVisible: "Allow Up Photos to access photos and videos on this device?"
+- assertVisible: "SELECT PHOTOS AND VIDEOS"
+- assertVisible: "ALLOW ALL"
+# Note: DON'T ALLOW button exists but Maestro has trouble finding it
+# - assertVisible: "DON'T ALLOW"
+
+# Tap on ALLOW ALL
+- tapOn: "ALLOW ALL"
+
+# Wait for page transitions
+- waitForAnimationToEnd
+- waitForAnimationToEnd
+- waitForAnimationToEnd
+
+# Wait for backup screen to load
+- extendedWaitUntil:
+    visible: "Select folders for backup"
+    timeout: 20000
+
+# Wait for folders to fully render
+- waitForAnimationToEnd
+
+# Verify that the user can backup everything - check folders by coordinates
+- assertVisible:
+    point: "49%,42%"  # Camera folder
+- assertVisible:
+    point: "49%,54%"  # Movies folder
+- assertVisible:
+    point: "49%,67%"  # Pictures folder
+
+# Scroll to see more folders
+- scroll
+
+- assertVisible:
+    point: "49%,57%"  # Screenshots folder
+- assertVisible:
+    point: "49%,70%"  # UPImages folder
+
+# Skip backup selection
+- tapOn: "Skip"
+
+# Open sidebar menu
+- tapOn:
+    point: "7%,7%"
+
+# Logout from App Center
+- tapOn:
+    id: "com.android.systemui:id/home"
+- tapOn: "App Center"
+- tapOn:
+    id: "com.android.permissioncontroller:id/permission_allow_button"
+
+# Navigate to logout
+- tapOn:
+    id: "com.unplugged.store:id/user_avatar_iv"
+- tapOn:
+    id: "com.unplugged.store:id/nav_header_manage_account"
+
+# Scroll down to see logout button
+- scroll
+
+# Perform logout
+- tapOn:
+    id: "com.unplugged.store:id/logout_tv"
+- tapOn:
+    id: "android:id/button1"
+
+# Return home and verify UP Photos
+- tapOn:
+    id: "com.android.systemui:id/home"
+
+# Verify UP Photos after logout
+- tapOn: "UP Photos"
+- assertVisible:
+    id: "android:id/text1"
+
+# Final - Return home
+- tapOn:
+    id: "com.android.systemui:id/home"
+
+# ============================================
+# Second Login - Verify NO Grand Permission Page
+# ============================================
+
+# Login via App Center with Basic User credentials (Second time)
+- tapOn: "App Center"
+- tapOn: "Login"
+- tapOn: "Username"
+- inputText: "tstupl535"
+- tapOn: "Password"
+- inputText: "Lilach123!"
+- tapOn: "Login"
+
+# Handle password save popup
+- tapOn: "NO THANKS"
+
+# Return home
+- pressKey: Home
+
+# Launch UP Photos (Second time - should NOT see grand permission page)
+- tapOn: "UP Photos"
+
+# Verify permission screen appears with message
+- assertVisible: "Up Photos needs permission to preserve your photos"
+
+# Continue to next permission screen
+- tapOn: "Continue"
+
+# Wait for page transitions
+- waitForAnimationToEnd
+- waitForAnimationToEnd
+- waitForAnimationToEnd
+
+# Wait for backup screen to load
+- extendedWaitUntil:
+    visible: "Select folders for backup"
+    timeout: 20000
+
+# Skip backup selection
+- tapOn: "Skip"
+
+# Open sidebar menu
+- tapOn:
+    point: "7%,7%"
+
+# Logout from App Center
+- tapOn:
+    id: "com.android.systemui:id/home"
+- tapOn: "App Center"
+
+# Navigate to logout
+- tapOn:
+    id: "com.unplugged.store:id/user_avatar_iv"
+- tapOn:
+    id: "com.unplugged.store:id/nav_header_manage_account"
+
+# Scroll down to see logout button
+- scroll
+
+# Perform logout
+- tapOn:
+    id: "com.unplugged.store:id/logout_tv"
+- tapOn:
+    id: "android:id/button1"
+
+# Return home and verify UP Photos
+- tapOn:
+    id: "com.android.systemui:id/home"
+
+# Verify UP Photos after logout
+- tapOn: "UP Photos"
+- assertVisible:
+    id: "android:id/text1"
+
+# Final - Return home
+- tapOn:
+    id: "com.android.systemui:id/home"

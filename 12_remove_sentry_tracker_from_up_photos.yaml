@@ -1,0 +1,145 @@
+appId: com.unplugged.store
+---
+# Test 12- Remove Sentry tracker from UP Photos
+# 
+# This test:
+# Run an antivirus scan and verify that there is no Sentry tracker in UP Photos.
+
+# Clear App Center data first
+- pressKey: Home
+- longPressOn: "App Center"
+- tapOn: "App info"
+- tapOn: "Storage & cache"
+- tapOn: "CLEAR STORAGE"
+- tapOn: "DELETE"
+- pressKey: Home
+
+# Login via App Center with Basic User credentials
+- tapOn: "App Center"
+- tapOn: "Login"
+- tapOn: "Username"
+- inputText: "tstupl535"
+- tapOn: "Password"
+- inputText: "Lilach123!"
+- tapOn: "Login"
+
+# Handle password save popup
+- tapOn: "NO THANKS"
+
+# Return home
+- pressKey: Home
+
+# Launch UP Photos (Ente app)
+- tapOn: "UP Photos"
+
+# Verify permission screen
+- assertVisible: "Up Photos needs permission to preserve your photos"
+
+# Continue through setup
+- tapOn: "Continue"
+
+# Wait for page transitions
+- waitForAnimationToEnd
+- waitForAnimationToEnd
+- waitForAnimationToEnd
+
+# Wait for backup screen to load
+- extendedWaitUntil:
+    visible: "Select folders for backup"
+    timeout: 20000
+
+# Skip backup selection
+- tapOn: "Skip"
+
+# Open sidebar menu
+- tapOn:
+    point: "7%,7%"
+
+# Launch Antivirus app (com.unplugged.antivirus)
+- tapOn: "Home"
+- swipe:
+    direction: UP
+- tapOn: "Search apps"
+- inputText: "anti"
+- waitForAnimationToEnd
+- tapOn:
+    text: "Antivirus"
+    index: 2
+- tapOn: "Get Started"
+- waitForAnimationToEnd
+- tapOn: "Quick Scan"
+- tapOn: "Start Scan"
+- waitForAnimationToEnd
+
+# Wait for scan to complete and verify all scanners finished
+- extendedWaitUntil:
+    visible:
+      text: "Finished"
+      index: 0
+    timeout: 480000
+- extendedWaitUntil:
+    visible:
+      text: "Finished"
+      index: 1
+    timeout: 480000
+- extendedWaitUntil:
+    visible:
+      text: "Finished"
+      index: 2
+    timeout: 480000
+
+# Check scan results - scroll to see all apps
+- tapOn:
+    point: "79%,87%"
+- waitForAnimationToEnd
+- scroll
+- scroll
+- scroll
+- scroll
+- scroll
+- scroll
+- scroll
+- scroll
+- scroll
+- scroll
+- scroll
+- scroll
+- scroll
+- scroll
+- scroll
+- assertNotVisible: "Up Photos"
+
+# Test completed - logout
+- tapOn:
+    id: "com.android.systemui:id/home"
+- tapOn: "App Center"
+- tapOn:
+    id: "com.android.permissioncontroller:id/permission_allow_button"
+
+# Navigate to logout
+- tapOn:
+    id: "com.unplugged.store:id/user_avatar_iv"
+- tapOn:
+    id: "com.unplugged.store:id/nav_header_manage_account"
+
+# Scroll down to see logout button
+- scroll
+
+# Perform logout
+- tapOn:
+    id: "com.unplugged.store:id/logout_tv"
+- tapOn:
+    id: "android:id/button1"
+
+# Return home and verify UP Photos
+- tapOn:
+    id: "com.android.systemui:id/home"
+
+# Verify UP Photos after logout
+- tapOn: "UP Photos"
+- assertVisible:
+    id: "android:id/text1"
+    
+# Final - Return home
+- tapOn:
+    id: "com.android.systemui:id/home"

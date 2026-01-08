@@ -1,0 +1,146 @@
+appId: com.unplugged.store
+---
+# Test 04: Main Menu Element Verification and Clicks - Theme, About.
+# 
+# This test:
+# - Clears App Center data and logs in with tstupl526
+# - Opens UP Photos and skips backup setup
+# - Opens sidebar menu (7%,7%)
+# - Navigates through Theme, About
+# - Logs out from App Center
+
+# Clear App Center data first
+- pressKey: Home
+- longPressOn: "App Center"
+- tapOn: "App info"
+- tapOn: "Storage & cache"
+- tapOn: "CLEAR STORAGE"
+- tapOn: "DELETE"
+- pressKey: Home
+
+# Login via App Center → Test Cloud Photos
+- tapOn: "App Center"
+- tapOn: "Login"
+- tapOn: "Username"
+- inputText: "tstupl526"
+- tapOn: "Password"
+- inputText: "Lilach123!"
+- tapOn: "Login"
+
+# Allow permissions
+- tapOn:
+    text: "ALLOW"
+    optional: true
+
+# Handle password save popup
+- tapOn: "NO THANKS"
+
+# Tap middle button (home/recents)
+- pressKey: Home
+
+# Switch to Cloud Photos - NO CRASH!
+- tapOn: "UP Photos"
+
+# Verify we're on the permission screen
+- assertVisible: "Up Photos needs permission to preserve your photos"
+
+# Continue to backup screen
+- tapOn: "Continue"
+
+# Wait for page transitions
+- waitForAnimationToEnd
+- waitForAnimationToEnd
+- waitForAnimationToEnd
+
+# Wait for backup screen to load
+- extendedWaitUntil:
+    visible: "Select folders for backup"
+    timeout: 20000
+
+- tapOn: "Skip"
+- tapOn:
+    point: "7%,7%"
+
+# ===== NAVIGATE THEME SECTION =====
+- tapOn: "Theme"
+- tapOn: "Light"
+- tapOn: "Dark"
+- tapOn: "System"
+
+# ===== NAVIGATE SUPPORT SECTION =====
+- swipe:
+    start: 50%, 30%
+    end: 50%, 70%
+#- tapOn: "Support"
+#- tapOn: "Continue"
+#- assertVisible:
+#    id: "com.unplugged.support:id/header"
+#- tapOn:
+#    id: "com.android.systemui:id/back"
+
+# ===== NAVIGATE ABOUT SECTION =====
+- tapOn: "About"
+- waitForAnimationToEnd
+- scroll
+- tapOn:
+    text: "We are open source!"
+    optional: true
+- waitForAnimationToEnd
+- tapOn:
+    point: "90%,84%"
+- waitForAnimationToEnd
+- waitForAnimationToEnd
+- extendedWaitUntil:
+    visible: "werunplugged"
+    timeout: 10000
+- tapOn: "Back"
+- tapOn: "Back"
+- tapOn: "Back"
+- scroll
+- tapOn: "Privacy"
+- waitForAnimationToEnd
+- assertVisible: "Privacy policy"
+- tapOn:
+    point: "7%,7%"  # Back
+- scroll
+- tapOn: "Terms"
+- waitForAnimationToEnd
+- assertVisible: "End User License Agreement"
+- tapOn:
+    point: "7%,7%"  # Back
+
+# ===== CLEANUP AND LOGOUT =====
+# Go home and logout
+- tapOn:
+    id: "com.android.systemui:id/home"
+- tapOn: "App Center"
+- tapOn:
+    id: "com.android.permissioncontroller:id/permission_allow_button"
+
+# Navigate to logout
+- tapOn:
+    id: "com.unplugged.store:id/user_avatar_iv"
+- tapOn:
+    id: "com.unplugged.store:id/nav_header_manage_account"
+
+# Scroll down to see logout button
+- scroll
+
+# Perform logout
+- tapOn:
+    id: "com.unplugged.store:id/logout_tv"
+- tapOn:
+    id: "android:id/button1"
+
+# Return home
+- tapOn:
+    id: "com.android.systemui:id/home"
+
+# Verify UP Photos after logout
+- tapOn: "UP Photos"
+- assertVisible:
+    id: "android:id/text1"
+    
+# Final - Return home
+- tapOn:
+    id: "com.android.systemui:id/home"

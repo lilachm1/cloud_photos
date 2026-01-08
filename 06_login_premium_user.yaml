@@ -1,0 +1,87 @@
+appId: com.unplugged.store
+---
+# Test Flow: Login - Premium User (Premium Plan)
+# Verify that Premium user sees:
+# - "0 MB of 1 TB used"
+# - "1 TB free"
+
+# Clear App Center data first
+- pressKey: Home
+- longPressOn: "App Center"
+- tapOn: "App info"
+- tapOn: "Storage & cache"
+- tapOn: "CLEAR STORAGE"
+- tapOn: "DELETE"
+- pressKey: Home
+
+# Login via App Center with Premium User credentials
+- tapOn: "App Center"
+- tapOn: "Login"
+- tapOn: "Username"
+- inputText: "tstupl526"
+- tapOn: "Password"
+- inputText: "Lilach123!"
+- tapOn: "Login"
+
+# Handle password save popup
+- tapOn: "NO THANKS"
+
+# Return home
+- pressKey: Home
+
+# Launch UP Photos (Ente app)
+- tapOn: "UP Photos"
+
+# Verify permission screen
+- assertVisible: "Up Photos needs permission to preserve your photos"
+
+# Continue through setup
+- tapOn: "Continue"
+
+# Wait for page transitions
+- waitForAnimationToEnd
+- waitForAnimationToEnd
+- waitForAnimationToEnd
+
+# Wait for backup screen
+- extendedWaitUntil:
+    visible: "Select folders for backup"
+    timeout: 20000
+
+# Skip backup selection
+- tapOn: "Skip"
+
+# Open sidebar menu
+- tapOn:
+    point: "7%,7%"
+
+# Verify Premium User storage information
+- assertVisible: "Storage"
+- assertVisible: "0 MB of 1 TB used"
+- assertVisible: "1 TB free"
+
+# Test completed - logout
+- tapOn:
+    id: "com.android.systemui:id/home"
+- tapOn: "App Center"
+- tapOn:
+    id: "com.android.permissioncontroller:id/permission_allow_button"
+
+# Navigate to logout
+- tapOn:
+    id: "com.unplugged.store:id/user_avatar_iv"
+- tapOn:
+    id: "com.unplugged.store:id/nav_header_manage_account"
+
+# Scroll down to see logout button
+- scroll
+
+# Perform logout
+- tapOn:
+    id: "com.unplugged.store:id/logout_tv"
+- tapOn:
+    id: "android:id/button1"
+
+# Return home
+- tapOn:
+    id: "com.android.systemui:id/home"

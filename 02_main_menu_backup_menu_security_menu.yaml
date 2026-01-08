@@ -1,0 +1,154 @@
+appId: com.unplugged.store
+---
+# Test 02: Main Menu Element Verification and Clicks
+# Backup menu, Security menu
+
+# This test:
+# - Clears App Center data and logs in with tstupl526
+# - Opens UP Photos and skips backup setup
+# - Opens sidebar menu (7%,7%)
+# - Navigates through Backup menu and all submenus
+# - Navigates through Security menu (App lock, Active sessions)
+# - Logs out from App Center
+
+# Clear App Center data first
+- pressKey: Home
+- longPressOn: "App Center"
+- tapOn: "App info"
+- tapOn: "Storage & cache"
+- tapOn: "CLEAR STORAGE"
+- tapOn: "DELETE"
+- pressKey: Home
+
+# Login via App Center → Test Cloud Photos
+- tapOn: "App Center"
+- tapOn: "Login"
+- tapOn: "Username"
+- inputText: "tstupl526"
+- tapOn: "Password"
+- inputText: "Lilach123!"
+- tapOn: "Login"
+
+# Allow permissions
+#tapOn: "ALLOW"
+
+# Handle password save popup
+- tapOn: "NO THANKS"
+
+# Tap middle button (home/recents)
+- pressKey: Home
+
+# Switch to Cloud Photos - NO CRASH!
+- tapOn: "UP Photos"
+
+# Verify we're on the permission screen
+- assertVisible: "Up Photos needs permission to preserve your photos"
+
+# Continue to backup screen
+- tapOn: "Continue"
+
+# Wait for page transitions
+- waitForAnimationToEnd
+- waitForAnimationToEnd
+- waitForAnimationToEnd
+
+# Wait for backup screen to load
+- extendedWaitUntil:
+    visible: "Select folders for backup"
+    timeout: 20000
+
+- tapOn: "Skip"
+- tapOn:
+    point: "7%,7%"
+
+# Click on Backup and navigate through its submenus
+- tapOn: "Backup"
+- tapOn: "Backed up folders"
+- assertVisible: "Select folders for backup"
+- tapOn: "Back"
+- tapOn: "Backup status"
+- assertVisible: "Items that have been backed up will show up here"
+- tapOn: "Back"
+- tapOn: "Backup settings"
+- assertVisible: "Backup settings"
+# Toggle Backup settings (turn on/off)
+- tapOn:
+    point: "86%,22%"  # Toggle "Backup over mobile data"
+- tapOn:
+    point: "86%,22%"  # Toggle it back
+- tapOn:
+    point: "86%,28%"  # Toggle "Backup videos"
+- tapOn:
+    point: "86%,28%"  # Toggle it back
+- tapOn:
+    point: "86%,35%"  # Toggle "Resumable uploads"
+- tapOn:
+    point: "86%,35%"  # Toggle it back
+
+- tapOn:
+    point: "7%,7%"
+- tapOn: "Free up space"
+- assertVisible: "Free up space"
+- tapOn: "Free up device space"
+- assertVisible: "You've no files on this device that can be deleted"
+- tapOn: "Ok"
+- tapOn: "Remove duplicates"
+- assertVisible: "You don't have any duplicate files that can be cleared"
+- tapOn: "Ok"
+- tapOn: "Large files"
+- assertVisible: "Large files"
+- tapOn: "Back"
+- tapOn: "Manage device cache"
+- assertVisible: "Cached data\nClear caches"
+- assertVisible: "Manage device cache"
+- tapOn:
+    point: "7%,7%"
+- tapOn:
+    point: "7%,7%"
+
+# Navigate Security menu
+- tapOn: "Security"
+- tapOn: "App lock"
+- assertVisible: "To enable app lock, please setup device passcode or screen lock in your system settings."
+- tapOn: "Ok"
+- tapOn: "View active sessions"
+- tapOn:
+    text: "This device.*"
+- tapOn: "Back"
+
+# Go home and logout
+- tapOn:
+    id: "com.android.systemui:id/home"
+- tapOn: "App Center"
+- tapOn:
+    id: "com.android.permissioncontroller:id/permission_allow_button"
+
+# Navigate to logout
+- tapOn:
+    id: "com.unplugged.store:id/user_avatar_iv"
+- tapOn:
+    id: "com.unplugged.store:id/nav_header_manage_account"
+
+# Scroll down to see logout button
+- scroll
+
+# Perform logout
+- tapOn:
+    id: "com.unplugged.store:id/logout_tv"
+- tapOn:
+    id: "android:id/button1"
+
+# Return home
+- tapOn:
+    id: "com.android.systemui:id/home"
+
+# Verify UP Photos after logout
+- tapOn: "UP Photos"
+- assertVisible:
+    id: "android:id/text1"
+    
+# Final - Return home
+- tapOn:
+    id: "com.android.systemui:id/home"
+
+

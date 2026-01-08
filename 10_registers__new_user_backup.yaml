@@ -1,0 +1,160 @@
+appId: com.unplugged.store
+---
+# Test 10 - register_ new user_backup_
+# 
+# This test:
+# - Registers a new user with random username (tstupl + random number)
+# - Logs in to App Center
+# - Opens UP Photos and skips backup setup
+# - Opens sidebar menu and verifies all elements
+# - Verifies backup folders (Camera, Movies, Pictures, Screenshots, UPImages)
+# - Logs out from App Center
+
+# Clear UP Photos data first
+- swipe:
+    direction: UP
+- tapOn: "Search apps"
+- inputText: "settings"
+- longPressOn:
+    point: "15%,19%"
+- tapOn: "App Info"
+- tapOn: "Storage & cache"
+- tapOn: "CLEAR STORAGE"
+- tapOn: "DELETE"
+- tapOn:
+    point: "8%,18%"
+- tapOn: "Apps"
+- tapOn:
+    point: "39%,75%"
+# - tapOn: "See all 95 apps"
+- tapOn: "Search"
+- tapOn: "Search…"
+- inputText: "up p"
+- tapOn:
+    point: "30%,18%"
+- tapOn: "Storage & cache"
+- tapOn: "CLEAR STORAGE"
+- tapOn: "DELETE"
+- pressKey: Home
+
+
+
+# Register to app center with new user
+- tapOn: "App Center"
+- tapOn: "Create an account"
+- tapOn: "Username*"
+- inputText: "tstupl${Math.floor(Math.random() * 100000)}"
+- tapOn: "Email*"
+- inputText: "lilach@unplugged.com"
+- scroll
+- tapOn: "Password*"
+- inputText: "Lilach123!"
+- tapOn: "Confirm password*"
+- inputText: "Lilach123!"
+- tapOn: "I accept the"
+- tapOn: "Subscribe to Email Updates & Privacy Tips"
+- scroll
+- tapOn: "SIGN UP"
+- tapOn: "OK"
+- tapOn: "NO THANKS"
+- tapOn: "Password"
+- inputText: "Lilach123!"
+- tapOn:
+    id: "com.unplugged.store:id/login_btn"
+- waitForAnimationToEnd
+- pressKey: Home
+
+# Switch to Cloud Photos - NO CRASH!
+- tapOn: "UP Photos"
+
+# Verify we're on the permission screen
+- assertVisible: "Up Photos needs permission to preserve your photos"
+
+# Continue to backup screen
+- tapOn: "Continue"
+
+# Verify Android permission dialog
+- assertVisible:
+    id: "com.android.permissioncontroller:id/permission_icon"
+- assertVisible: "Allow Up Photos to access photos and videos on this device?"
+- assertVisible: "SELECT PHOTOS AND VIDEOS"
+- assertVisible: "ALLOW ALL"
+# Note: DON'T ALLOW button exists but Maestro has trouble finding it
+# - assertVisible: "DON'T ALLOW"
+
+# Tap on ALLOW ALL
+- tapOn: "ALLOW ALL"
+
+
+# Wait for page transitions
+- waitForAnimationToEnd
+- waitForAnimationToEnd
+- waitForAnimationToEnd
+
+# Wait for backup screen to load
+- extendedWaitUntil:
+    visible: "Select folders for backup"
+    timeout: 20000
+
+# Verify that the user can backup everything - check folders by coordinates
+- assertVisible:
+    point: "49%,42%"  # Camera folder
+- assertVisible:
+    point: "49%,54%"  # Movies folder
+- assertVisible:
+    point: "49%,67%"  # Pictures folder
+# Scroll to see more folders
+- scroll
+- assertVisible:
+    point: "49%,57%"  # Screenshots folder
+- assertVisible:
+    point: "49%,70%"  # UPImages folder
+
+- tapOn: "Skip"
+- tapOn:
+    point: "7%,7%"
+
+- assertVisible: "no memories"
+- assertVisible: "Storage"
+-  assertVisible: "0 MB of 10 GB used"
+- assertVisible: "10 GB free"
+- assertVisible: "Backup"
+- assertVisible: "Security"
+- assertVisible: "General"
+- assertVisible: "Support"
+- assertVisible: "About"
+- assertVisible: "Version: 1.2.131"
+- tapOn: "Home"
+
+
+# Logout from App Center
+- tapOn: "App Center"
+#- tapOn:
+  #  id: "com.android.permissioncontroller:id/permission_allow_button"
+
+# Navigate to logout
+- tapOn:
+    id: "com.unplugged.store:id/user_avatar_iv"
+- tapOn:
+    id: "com.unplugged.store:id/nav_header_manage_account"
+- scroll
+
+    
+# Perform logout
+- tapOn:
+    id: "com.unplugged.store:id/logout_tv"
+- tapOn:
+    id: "android:id/button1"
+
+# Return home and verify UP Photos
+- tapOn:
+    id: "com.android.systemui:id/home"
+
+# Verify UP Photos after logout
+- tapOn: "UP Photos"
+- assertVisible:
+    id: "android:id/text1"
+    
+# Final - Return home
+- tapOn:
+    id: "com.android.systemui:id/home"

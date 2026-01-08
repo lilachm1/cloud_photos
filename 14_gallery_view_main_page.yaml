@@ -1,0 +1,110 @@
+appId: com.unplugged.store
+---
+# Test 14 - Gallery View Main Page
+# This test verifies:
+# 1. After login to UP Photos and redirect to "Select folders for backup" screen - verify that all folders are pre-selected by default
+# 2. When clicking on the left arrow on the main screen, it redirects to Gallery View where users view their backed-up photos sorted by date
+# 3. When clicking on the Top Right Button (Folder + icon) "+" (top right corner) - it opens "Select Folders for Backup" screen
+# 4. Click on the left button hamburger menu - opens the main page with the username and the subscription
+
+# Clear App Center data first
+- pressKey: Home
+- longPressOn: "App Center"
+- tapOn: "App info"
+- tapOn: "Storage & cache"
+- tapOn: "CLEAR STORAGE"
+- tapOn: "DELETE"
+- pressKey: Home
+
+# Login via App Center with Basic User credentials
+- tapOn: "App Center"
+- tapOn: "Login"
+- tapOn: "Username"
+- inputText: "tstupl497"
+- tapOn: "Password"
+- inputText: "Lilach123!"
+- tapOn: "Login"
+
+# Handle password save popup
+- tapOn: "NO THANKS"
+
+# Return home
+- pressKey: Home
+
+# Launch UP Photos (Ente app)
+- tapOn: "UP Photos"
+
+# Verify permission screen
+- assertVisible: "Up Photos needs permission to preserve your photos"
+
+# Continue through setup
+- tapOn: "Continue"
+
+# Wait for page transitions
+- waitForAnimationToEnd
+- waitForAnimationToEnd
+- waitForAnimationToEnd
+
+# Wait for backup screen
+- extendedWaitUntil:
+    visible: "Select folders for backup"
+    timeout: 20000
+
+# Verify that all folders are pre-selected by default
+- assertVisible: "Unselect all"
+
+# Skip backup selection
+- tapOn: "Skip"
+
+- tapOn:
+    point: "7%,7%"
+
+# 2. When clicking on the left arrow on the main screen, it redirects to Gallery View where users view their backed-up photos sorted by date
+- tapOn:
+    point: "8%,7%"  # Left arrow
+- waitForAnimationToEnd
+
+# Verify redirect to gallery main page where users view their backed-up photos sorted by date
+- assertVisible: "Enable machine learning for magic search and face recognition"
+- assertVisible: "Mon, Dec 1, 2025"
+- assertVisible: "Thu, Nov 27, 2025"
+- assertVisible: "Wed, Nov 26, 2025"
+
+# 3. When clicking on the Top Right Button (Folder + icon) "+" (top right corner) - it opens "Select Folders for Backup" screen
+- tapOn:
+    point: "93%,7%"
+- assertVisible: "Select folders for backup"
+- tapOn: "Back"
+
+# 4. Click on the left button hamburger menu - opens the main page with the username and the subscription
+- tapOn:
+    point: "7%,7%"
+- assertVisible: "tstupl497"
+- assertVisible: "38,844 memories"
+- assertVisible: "29.8 GB of 10 GB used"
+
+# Test completed - logout
+- tapOn:
+    id: "com.android.systemui:id/home"
+- tapOn: "App Center"
+- tapOn:
+    id: "com.android.permissioncontroller:id/permission_allow_button"
+
+# Navigate to logout
+- tapOn:
+    id: "com.unplugged.store:id/user_avatar_iv"
+- tapOn:
+    id: "com.unplugged.store:id/nav_header_manage_account"
+
+# Scroll down to see logout button
+- scroll
+
+# Perform logout
+- tapOn:
+    id: "com.unplugged.store:id/logout_tv"
+- tapOn:
+    id: "android:id/button1"
+
+# Return home
+- tapOn:
+    id: "com.android.systemui:id/home"

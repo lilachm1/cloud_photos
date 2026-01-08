@@ -1,0 +1,109 @@
+appId: com.unplugged.store
+---
+# Test 14d - Gallery View Bottom Navigation Bar
+# This test verifies: When the user is in the gallery view main page, verify the bottom navigation bar.
+# This bar allows users to navigate between main sections of the app:
+# * Home icon → Opens the Main screen (e.g., recent activity or dashboard)
+# * Gallery icon → Opens the Photo Library/gallery screen
+#   * On device
+#   * On UP Photos - click on album to get all the menu buttons
+# * Search icon → Opens the Search screen (for finding images or albums)
+#
+
+# Clear App Center data first
+- pressKey: Home
+- longPressOn: "App Center"
+- tapOn: "App info"
+- tapOn: "Storage & cache"
+- tapOn: "CLEAR STORAGE"
+- tapOn: "DELETE"
+- pressKey: Home
+
+# Login via App Center with Basic User credentials
+- tapOn: "App Center"
+- tapOn: "Login"
+- tapOn: "Username"
+- inputText: "tstupl497"
+- tapOn: "Password"
+- inputText: "Lilach123!"
+- tapOn: "Login"
+
+# Handle password save popup
+- tapOn: "NO THANKS"
+
+# Return home
+- pressKey: Home
+
+# Launch UP Photos (Ente app)
+- tapOn: "UP Photos"
+
+# Verify permission screen
+- assertVisible: "Up Photos needs permission to preserve your photos"
+
+# Continue through setup
+- tapOn: "Continue"
+
+# Wait for page transitions
+- waitForAnimationToEnd
+- waitForAnimationToEnd
+- waitForAnimationToEnd
+
+# Wait for backup screen
+- extendedWaitUntil:
+    visible: "Select folders for backup"
+    timeout: 20000
+
+# Skip backup selection
+- tapOn: "Skip"
+- waitForAnimationToEnd
+
+# Test 1 - Bottom Navigation Bar verify Home icon → Opens the Main screen
+- tapOn:
+    point: "29%,90%"  # Home icon
+- assertVisible: "Enable machine learning for magic search and face recognition"
+
+# Test 2 - Gallery icon → Opens the Photo Library/gallery screen
+- tapOn:
+    point: "50%,90%"  # Gallery icon
+- assertVisible: "On device"
+- assertVisible: "On Up Photos"
+
+# Test 3 - Search icon → Opens the Search screen (for finding images or albums)
+- tapOn:
+    point: "71%,90%"  # Search icon
+- assertVisible: "Albums"
+- tapOn: "Search"
+- inputText: "up"
+- waitForAnimationToEnd
+- assertVisible: "2 results found"
+- assertVisible:
+    point: "50%,20%"
+- tapOn: "Back"
+- tapOn: "Back"
+- tapOn: "Home"
+
+# Test completed - logout
+- tapOn:
+    id: "com.android.systemui:id/home"
+- tapOn: "App Center"
+- tapOn:
+    id: "com.android.permissioncontroller:id/permission_allow_button"
+
+# Navigate to logout
+- tapOn:
+    id: "com.unplugged.store:id/user_avatar_iv"
+- tapOn:
+    id: "com.unplugged.store:id/nav_header_manage_account"
+
+# Scroll down to see logout button
+- scroll
+
+# Perform logout
+- tapOn:
+    id: "com.unplugged.store:id/logout_tv"
+- tapOn:
+    id: "android:id/button1"
+
+# Return home
+- tapOn:
+    id: "com.android.systemui:id/home"

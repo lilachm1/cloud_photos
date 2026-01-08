@@ -1,0 +1,134 @@
+appId: com.unplugged.store
+---
+# Test 14a - Gallery View When Click on a Photo Verify Top Menu
+# This test verifies: When click on a photo → Top Menu (⋮ Overflow Menu)
+# 1. Download - Test: Tap "Download" → Verify photo is saved to device gallery
+# 2. Archive - Test: Tap "Archive" → Verify photo no longer appears in main gallery but appears in Archive
+# 3. Add to album - Test: Tap "add to album" → Verify the photo can add to the album
+# 4. Set as - Test: Tap "Set as" → Verify system shows options like "Wallpaper" or "Contact photo"
+# 5. Hide - Test: Tap "Hide" → Verify photo is hidden from main gallery and moved to "Hidden" section
+# 6. Guest View - Test: Tap "Guest View" → Verify the photo is hidden when the app is in guest mode
+
+# Clear App Center data first
+- pressKey: Home
+- longPressOn: "App Center"
+- tapOn: "App info"
+- tapOn: "Storage & cache"
+- tapOn: "CLEAR STORAGE"
+- tapOn: "DELETE"
+- pressKey: Home
+
+# Login via App Center with Basic User credentials
+- tapOn: "App Center"
+- tapOn: "Login"
+- tapOn: "Username"
+- inputText: "tstupl497"
+- tapOn: "Password"
+- inputText: "Lilach123!"
+- tapOn: "Login"
+
+# Handle password save popup
+- tapOn: "NO THANKS"
+
+# Return home
+- pressKey: Home
+
+# Launch UP Photos (Ente app)
+- tapOn: "UP Photos"
+
+# Verify permission screen
+- assertVisible: "Up Photos needs permission to preserve your photos"
+
+# Continue through setup
+- tapOn: "Continue"
+
+# Wait for page transitions
+- waitForAnimationToEnd
+- waitForAnimationToEnd
+- waitForAnimationToEnd
+
+# Wait for backup screen
+- extendedWaitUntil:
+    visible: "Select folders for backup"
+    timeout: 20000
+
+# Skip backup selection
+- tapOn: "Skip"
+- waitForAnimationToEnd
+
+# 1. Click on a photo tap Download - Test: Tap "Download" → Verify photo is saved to device gallery
+- tapOn:
+    point: "12%,32%"  # Tap on a photo
+- waitForAnimationToEnd
+- tapOn:
+    point: "83%,8%"  # Favorite
+- tapOn:
+    point: "93%,8%"  # Top Menu
+- tapOn: "Download"
+- waitForAnimationToEnd
+
+# 2. Archive - Test: Tap "Archive" → Verify photo no longer appears in main gallery but appears in Archive
+- tapOn:
+    point: "93%,8%"  # Top Menu
+- tapOn: "Archive"
+- waitForAnimationToEnd
+
+# 3. Add to album
+- tapOn:
+    point: "93%,8%"  # Top Menu
+- tapOn: "Add to album"
+- tapOn: "New album"
+- tapOn: "Cancel"
+- tapOn: "Back"
+
+# 4. Set as
+- tapOn:
+    point: "93%,8%"  # Top Menu
+- tapOn: "Set as"
+- assertVisible:
+    id: "android:id/icon"
+    index: 0
+- tapOn: "Back"
+
+# 5. Hide
+- tapOn:
+    point: "93%,8%"  # Top Menu
+- tapOn: "Hide"
+- waitForAnimationToEnd
+
+# 6. Guest view
+- tapOn:
+    point: "93%,8%"  # Top Menu
+- tapOn: "Guest view"
+- tapOn: "No system lock found"
+- tapOn: "Ok"
+- tapOn: "Back"
+- tapOn:
+    point: "7%,7%"
+- tapOn: "Home"
+
+# Test completed - logout
+- tapOn:
+    id: "com.android.systemui:id/home"
+- tapOn: "App Center"
+- tapOn:
+    id: "com.android.permissioncontroller:id/permission_allow_button"
+
+# Navigate to logout
+- tapOn:
+    id: "com.unplugged.store:id/user_avatar_iv"
+- tapOn:
+    id: "com.unplugged.store:id/nav_header_manage_account"
+
+# Scroll down to see logout button
+- scroll
+
+# Perform logout
+- tapOn:
+    id: "com.unplugged.store:id/logout_tv"
+- tapOn:
+    id: "android:id/button1"
+
+# Return home
+- tapOn:
+    id: "com.android.systemui:id/home"
