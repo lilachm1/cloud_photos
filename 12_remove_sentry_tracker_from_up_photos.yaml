@@ -1,24 +1,15 @@
 appId: com.unplugged.store
 ---
-# Test 12- Remove Sentry tracker from UP Photos
+# Test 12- Remove Sentry tracker from Cloud Photos
 # 
 # This test:
-# Run an antivirus scan and verify that there is no Sentry tracker in UP Photos.
+# Run an antivirus scan and verify that there is no Sentry tracker in Cloud Photos.
 
-# Clear App Center data first
-- pressKey: Home
-- longPressOn: "App Center"
-- tapOn: "App info"
-- tapOn: "Storage & cache"
-- tapOn: "CLEAR STORAGE"
-- tapOn: "DELETE"
-- pressKey: Home
-
-# Login via App Center with Basic User credentials
+# Login via App Center with Premium User credentials
 - tapOn: "App Center"
 - tapOn: "Login"
 - tapOn: "Username"
-- inputText: "tstupl535"
+- inputText: "tstupl526"
 - tapOn: "Password"
 - inputText: "Lilach123!"
 - tapOn: "Login"
@@ -29,42 +20,10 @@ appId: com.unplugged.store
 # Return home
 - pressKey: Home
 
-# Launch UP Photos (Ente app)
-- tapOn: "UP Photos"
-
-# Verify permission screen
-- assertVisible: "Up Photos needs permission to preserve your photos"
-
-# Continue through setup
-- tapOn: "Continue"
-
-# Wait for page transitions
-- waitForAnimationToEnd
-- waitForAnimationToEnd
-- waitForAnimationToEnd
-
-# Wait for backup screen to load
-- extendedWaitUntil:
-    visible: "Select folders for backup"
-    timeout: 20000
-
-# Skip backup selection
-- tapOn: "Skip"
-
-# Open sidebar menu
-- tapOn:
-    point: "7%,7%"
-
 # Launch Antivirus app (com.unplugged.antivirus)
-- tapOn: "Home"
 - swipe:
     direction: UP
-- tapOn: "Search apps"
-- inputText: "anti"
-- waitForAnimationToEnd
-- tapOn:
-    text: "Antivirus"
-    index: 2
+- tapOn: "Antivirus"
 - tapOn: "Get Started"
 - waitForAnimationToEnd
 - tapOn: "Quick Scan"
@@ -107,23 +66,22 @@ appId: com.unplugged.store
 - scroll
 - scroll
 - scroll
-- assertNotVisible: "Up Photos"
+- assertNotVisible: "Cloud Photos"
 
-# Test completed - logout
-- tapOn:
-    id: "com.android.systemui:id/home"
+- pressKey: Home
+
+# Logout from App Center
 - tapOn: "App Center"
-- tapOn:
-    id: "com.android.permissioncontroller:id/permission_allow_button"
+#- tapOn:
+  #  id: "com.android.permissioncontroller:id/permission_allow_button"
 
 # Navigate to logout
 - tapOn:
     id: "com.unplugged.store:id/user_avatar_iv"
 - tapOn:
     id: "com.unplugged.store:id/nav_header_manage_account"
-
-# Scroll down to see logout button
 - scroll
+
 
 # Perform logout
 - tapOn:
@@ -131,15 +89,8 @@ appId: com.unplugged.store
 - tapOn:
     id: "android:id/button1"
 
-# Return home and verify UP Photos
+# Return home and verify Cloud Photos
 - tapOn:
     id: "com.android.systemui:id/home"
+- tapOn: "Back"
 
-# Verify UP Photos after logout
-- tapOn: "UP Photos"
-- assertVisible:
-    id: "android:id/text1"
-    
-# Final - Return home
-- tapOn:
-    id: "com.android.systemui:id/home"

@@ -12,33 +12,18 @@ appId: com.unplugged.store
 #
 # Note: This screen only appears on first login with fresh app data
 
-# Clear UP Photos data first
+# Clear Cloud Photos data first
 - swipe:
     direction: UP
-- tapOn: "Search apps"
-- inputText: "settings"
-- longPressOn:
-    point: "8%,18%"
-- tapOn: "App Info"
+- longPressOn: "Cloud Photos"
+- tapOn: "App info"
 - tapOn: "Storage & cache"
 - tapOn: "CLEAR STORAGE"
 - tapOn: "DELETE"
-- tapOn:
-    point: "8%,18%"
-- tapOn: "Apps"
-- tapOn: "See all 95 apps"
-- tapOn: "Search"
-- tapOn: "Search…"
-- inputText: "up p"
-- tapOn:
-    point: "30%,18%"
-- tapOn: "Storage & cache"
-- tapOn: "CLEAR STORAGE"
-- tapOn: "DELETE"
+- waitForAnimationToEnd
 - pressKey: Home
 
 # Clear App Center data first
-- pressKey: Home
 - longPressOn: "App Center"
 - tapOn: "App info"
 - tapOn: "Storage & cache"
@@ -50,7 +35,7 @@ appId: com.unplugged.store
 - tapOn: "App Center"
 - tapOn: "Login"
 - tapOn: "Username"
-- inputText: "tstupl535"
+- inputText: "tstupl6203"
 - tapOn: "Password"
 - inputText: "Lilach123!"
 - tapOn: "Login"
@@ -61,11 +46,16 @@ appId: com.unplugged.store
 # Return home
 - pressKey: Home
 
-# Launch UP Photos (Ente app)
-- tapOn: "UP Photos"
+# Swipe up to reveal apps
+- swipe:
+    direction: UP
+    duration: 400
+
+# Launch Cloud Photos (Ente app)
+- tapOn: "Cloud Photos"
 
 # Verify permission screen appears with message
-- assertVisible: "Up Photos needs permission to preserve your photos"
+- assertVisible: "Cloud Photos needs permission to preserve your photos"
 
 # Continue to next permission screen
 - tapOn: "Continue"
@@ -76,7 +66,7 @@ appId: com.unplugged.store
 # Verify Android permission dialog
 - assertVisible:
     id: "com.android.permissioncontroller:id/permission_icon"
-- assertVisible: "Allow Up Photos to access photos and videos on this device?"
+- assertVisible: "Allow Cloud Photos to access photos and videos on this device?"
 - assertVisible: "SELECT PHOTOS AND VIDEOS"
 - assertVisible: "ALLOW ALL"
 # Note: DON'T ALLOW button exists but Maestro has trouble finding it
@@ -88,7 +78,7 @@ appId: com.unplugged.store
 
 # Verify permission denied message
 - assertVisible: "Allow access to photos"
-- assertVisible: "Please allow access to your photos from Settings so Up Photos can display and backup your library."
+- assertVisible: "Please allow access to your photos from Settings so Cloud Photos can display and backup your library."
 - assertVisible: "Open Settings"
 - assertVisible: "Cancel"
 
@@ -114,9 +104,12 @@ appId: com.unplugged.store
 - tapOn: "Photos and videos"
 - tapOn: "Always allow all"
 
-# Return to UP Photos
-- tapOn: "Home"
-- tapOn: "UP Photos"
+# Return to Cloud Photos
+- pressKey: Home
+- swipe:
+    direction: UP
+    duration: 400
+- tapOn: "Cloud Photos"
 
 # Wait for app to reload
 - waitForAnimationToEnd
@@ -163,15 +156,20 @@ appId: com.unplugged.store
 - tapOn:
     id: "android:id/button1"
 
-# Return home and verify UP Photos
+# Return home and verify Cloud Photos
 - tapOn:
     id: "com.android.systemui:id/home"
 
-# Verify UP Photos after logout
-- tapOn: "UP Photos"
-- assertVisible:
-    id: "android:id/text1"
+# Verify Cloud Photos after logout
+- swipe:
+    direction: UP
+    duration: 400
+- tapOn: "Cloud Photos"
+- assertVisible: "Not Connected"
+- assertVisible: "You are not connected to any user. Please connect a user and try again."
+- tapOn: "EXIT"
 
 # Final - Return home
 - tapOn:
     id: "com.android.systemui:id/home"
+- tapOn: "Back"

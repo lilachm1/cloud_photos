@@ -31,11 +31,14 @@ appId: com.unplugged.store
 # Return home
 - pressKey: Home
 
-# Launch UP Photos (Ente app)
-- tapOn: "UP Photos"
+- swipe:
+    direction: UP
+
+# Launch Cloud Photos (Ente app)
+- tapOn: "Cloud Photos"
 
 # Verify permission screen
-- assertVisible: "Up Photos needs permission to preserve your photos"
+- assertVisible: "Cloud Photos needs permission to preserve your photos"
 
 # Continue through setup
 - tapOn: "Continue"
@@ -111,6 +114,20 @@ appId: com.unplugged.store
 - tapOn:
     id: "android:id/button1"
 
-# Return home
+# Return home and verify Cloud Photos
 - tapOn:
     id: "com.android.systemui:id/home"
+
+# Verify Cloud Photos after logout
+- swipe:
+    direction: UP
+    duration: 400
+- tapOn: "Cloud Photos"
+- assertVisible: "Not Connected"
+- assertVisible: "You are not connected to any user. Please connect a user and try again."
+- tapOn: "EXIT"
+
+# Final - Return home
+- tapOn:
+    id: "com.android.systemui:id/home"
+- tapOn: "Back"

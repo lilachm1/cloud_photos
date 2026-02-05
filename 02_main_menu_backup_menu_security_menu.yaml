@@ -5,7 +5,7 @@ appId: com.unplugged.store
 
 # This test:
 # - Clears App Center data and logs in with tstupl526
-# - Opens UP Photos and skips backup setup
+# - Opens Cloud Photos and skips backup setup
 # - Opens sidebar menu (7%,7%)
 # - Navigates through Backup menu and all submenus
 # - Navigates through Security menu (App lock, Active sessions)
@@ -38,11 +38,16 @@ appId: com.unplugged.store
 # Tap middle button (home/recents)
 - pressKey: Home
 
+# Swipe up to reveal apps
+- swipe:
+    direction: UP
+    duration: 400
+
 # Switch to Cloud Photos - NO CRASH!
-- tapOn: "UP Photos"
+- tapOn: "Cloud Photos"
 
 # Verify we're on the permission screen
-- assertVisible: "Up Photos needs permission to preserve your photos"
+- assertVisible: "Cloud photos needs permission to preserve your photos"
 
 # Continue to backup screen
 - tapOn: "Continue"
@@ -142,13 +147,15 @@ appId: com.unplugged.store
 - tapOn:
     id: "com.android.systemui:id/home"
 
-# Verify UP Photos after logout
-- tapOn: "UP Photos"
-- assertVisible:
-    id: "android:id/text1"
+# Verify Cloud Photos after logout
+- swipe:
+    direction: UP
+    duration: 400
+- tapOn: "Cloud Photos"
+- assertVisible: "Not Connected"
+- assertVisible: "You are not connected to any user. Please connect a user and try again."
+- tapOn: "EXIT"
     
 # Final - Return home
 - tapOn:
     id: "com.android.systemui:id/home"
-
-

@@ -4,7 +4,7 @@ appId: com.unplugged.store
 # 
 # This test:
 # - Clears App Center data and logs in with Basic user tstupl535
-# - Opens UP Photos and skips backup setup
+# - Opens Cloud Photos and skips backup setup
 # - Verifies Basic User storage:
 #   - "0 MB of 10 GB used"
 #   - "10 GB free"
@@ -23,7 +23,7 @@ appId: com.unplugged.store
 - tapOn: "App Center"
 - tapOn: "Login"
 - tapOn: "Username"
-- inputText: "tstupl535"
+- inputText: "tstupl6203"
 - tapOn: "Password"
 - inputText: "Lilach123!"
 - tapOn: "Login"
@@ -34,11 +34,16 @@ appId: com.unplugged.store
 # Return home
 - pressKey: Home
 
-# Launch UP Photos (Ente app)
-- tapOn: "UP Photos"
+# Swipe up to reveal apps
+- swipe:
+    direction: UP
+    duration: 400
+
+# Launch Cloud Photos (Ente app)
+- tapOn: "Cloud Photos"
 
 # Verify permission screen
-- assertVisible: "Up Photos needs permission to preserve your photos"
+- assertVisible: "Cloud photos needs permission to preserve your photos"
 
 # Continue through setup
 - tapOn: "Continue"
@@ -90,3 +95,17 @@ appId: com.unplugged.store
 # Return home
 - tapOn:
     id: "com.android.systemui:id/home"
+
+# Verify Cloud Photos after logout
+- swipe:
+    direction: UP
+    duration: 400
+- tapOn: "Cloud Photos"
+- assertVisible: "Not Connected"
+- assertVisible: "You are not connected to any user. Please connect a user and try again."
+- tapOn: "EXIT"
+
+# Final - Return home
+- tapOn:
+    id: "com.android.systemui:id/home"
+- tapOn: "Back"

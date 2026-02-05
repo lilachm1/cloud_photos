@@ -1,0 +1,30 @@
+appId: com.unplugged.store
+---
+# Test 51: Gallery Redirect When User Not Connected
+# 
+# This test verifies that when the user is not connected to the app center 
+# and opens gallery, they will be redirected to gallery
+
+# Login via App Center → Test Cloud Photos
+- tapOn: "App Center"
+- assertVisible:
+    id: "com.unplugged.store:id/brand_logo_iv"
+- assertVisible: "Unplugged"
+- assertVisible: "Create an account"
+- assertVisible: "Already have an account?"
+- pressKey: Home
+
+- swipe:
+    direction: UP
+
+# Open Cloud Photos
+- tapOn: "Cloud Photos"
+- waitForAnimationToEnd
+- assertVisible: "Not Connected"
+- assertVisible: "You are not connected to any user. Please connect a user and try again."
+- tapOn: "EXIT"
+
+# Final - Return home
+- tapOn:
+    id: "com.android.systemui:id/home"
+- tapOn: "Back"

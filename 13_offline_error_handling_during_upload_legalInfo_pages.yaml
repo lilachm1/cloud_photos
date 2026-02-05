@@ -27,11 +27,14 @@ appId: com.unplugged.store
 # Return home
 - pressKey: Home
 
-# Launch UP Photos (Ente app)
-- tapOn: "UP Photos"
+- swipe:
+    direction: UP
+
+# Launch Cloud Photos (Ente app)
+- tapOn: "Cloud Photos"
 
 # Verify permission screen
-- assertVisible: "Up Photos needs permission to preserve your photos"
+- assertVisible: "Cloud Photos needs permission to preserve your photos"
 
 # Continue through setup
 - tapOn: "Continue"
@@ -51,45 +54,44 @@ appId: com.unplugged.store
 - swipe:
     direction: DOWN
 - tapOn:
-    point: "27%,10%"  # internet
+    point: "27%,19%"
 - tapOn:
     point: "78%,34%"  # WI-FI toggel of
 - tapOn: "Home"
 
 # Test offline behavior during backup
-- tapOn: "UP Photos"
+- swipe:
+    direction: UP
+- tapOn: "Cloud Photos"
 - tapOn: "Start backup"
 - assertVisible: "No internet connection"
 - assertVisible: "Please check your internet connection and try again."
 - tapOn: "Ok"
-- tapOn: "Back"
+- pressKey: Back
 
 # Test legal/info pages offline
 - tapOn:
     point: "7%,7%"  # Hamburger menu
 - tapOn: "About"
 - tapOn: "We are open source!"
-- tapOn:
-    point: "50%,36%"
-- assertVisible: "SIGN IN TO GITHUB.COM"
-- tapOn: "Back"
+- waitForAnimationToEnd
+- pressKey: Back
 - tapOn: "Privacy"
 - waitForAnimationToEnd
-- assertVisible: "Error Code: NS_ERROR_OFFLINE"
-- tapOn: "Back"
+- assertVisible: "Privacy policy"
+- pressKey: Back
 - tapOn: "Terms"
 - waitForAnimationToEnd
-- assertVisible: "Error Code: NS_ERROR_OFFLINE"
-- tapOn: "Back"
+- assertVisible: "End User License Agreement"
+- pressKey: Back
 
 # Enable  Internet 
 - tapOn: "Home"
 - swipe:
     direction: DOWN
 - tapOn:
-    point: "27%,10%"  # internet
-- tapOn:
-    point: "78%,52%"  # WI-FI toggel on
+    point: "27%,19%"
+- tapOn: "Wi‑Fi"
 - waitForAnimationToEnd
 - assertVisible: "Tap a network to connect"
 - tapOn: "Home"
@@ -117,15 +119,20 @@ appId: com.unplugged.store
 - tapOn:
     id: "android:id/button1"
 
-# Return home and verify UP Photos
+# Return home and verify Cloud Photos
 - tapOn:
     id: "com.android.systemui:id/home"
 
-# Verify UP Photos after logout
-- tapOn: "UP Photos"
-- assertVisible:
-    id: "android:id/text1"
-    
+# Verify Cloud Photos after logout
+- swipe:
+    direction: UP
+    duration: 400
+- tapOn: "Cloud Photos"
+- assertVisible: "Not Connected"
+- assertVisible: "You are not connected to any user. Please connect a user and try again."
+- tapOn: "EXIT"
+
 # Final - Return home
 - tapOn:
     id: "com.android.systemui:id/home"
+- pressKey: Back

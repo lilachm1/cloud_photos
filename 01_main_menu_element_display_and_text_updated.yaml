@@ -1,20 +1,24 @@
 appId: com.unplugged.store
 ---
-# Test 11 - Verify that the Cloud Photos option appears when trying to open a photo_
+# Test 01: Main Menu Element Display and Text Verification
 # 
 # This test:
-# When you connect to Cloud Photos, go to Files → Screenshot, then try to open it. 
-# Verify that you see the options Cloud Photos and upPhotos -> then click open
+# - Clears App Center data and logs in with tstupl526
+# - Opens UP Photos and skips backup setup
+# - Opens sidebar menu and verifies all elements and text present on the main page
+# - Logs out from App Center
 
 # Clear App Center data first
 - pressKey: Home
 - longPressOn: "App Center"
-- tapOn: "App info"
+- waitForAnimationToEnd
+- tapOn:
+    text: "(App info|App Info|Application info|Info)"
+    index: 0
 - tapOn: "Storage & cache"
 - tapOn: "CLEAR STORAGE"
 - tapOn: "DELETE"
 - pressKey: Home
-
 
 # Login via App Center → Test Cloud Photos
 - tapOn: "App Center"
@@ -25,20 +29,26 @@ appId: com.unplugged.store
 - inputText: "Lilach123!"
 - tapOn: "Login"
 
+# Allow permissions
+- tapOn:
+    text: "ALLOW"
+    optional: true
+
 # Handle password save popup
 - tapOn: "NO THANKS"
-
-- tapOn: "ALLOW"
-
 
 # Tap middle button (home/recents)
 - pressKey: Home
 
+- swipe:
+    direction: UP
+
 # Switch to Cloud Photos - NO CRASH!
-- tapOn: "UP Photos"
+- tapOn: "Cloud Photos"
 
 # Verify we're on the permission screen
-- assertVisible: "Up Photos needs permission to preserve your photos"
+- assertVisible: "Cloud photos needs permission to preserve your photos"
+
 
 # Continue to backup screen
 - tapOn: "Continue"
@@ -56,39 +66,24 @@ appId: com.unplugged.store
 - tapOn: "Skip"
 - tapOn:
     point: "7%,7%"
-- tapOn: "Home"
-
-# Open Files app and navigate to Screenshots
-- swipe:
-    direction: UP
-- tapOn: "Search apps"
-- inputText: "files"
-- tapOn:
-    text: "Files"
-    index: 2
-- tapOn:
-    point: "8%,7%"
-- tapOn:
-    point: "10%,22%"
-- tapOn: "Screenshots"
-- tapOn:
-    index: 0  # Always taps the first photo/item
-- assertVisible: "Open with UP Photos"
-- tapOn: "Just once"
-
-# Close notification panel
-- pressKey: Back
-
-# Verify photo viewer opened
-#- assertVisible:
- #   id: "com.android.gallery3d:id/gl_root_view"  # Verifies photo viewer screen opened
-
+- assertVisible: "no memories"
+- assertVisible: "tstupl526"
+- assertVisible: "Storage"
+- assertVisible: "0 MB of 1 TB used"
+- assertVisible: "1 TB free"
+- assertVisible: "Backup"
+- assertVisible: "Security"
+- assertVisible: "General"
+- assertVisible: "Support"
+- assertVisible: "About"
+- assertVisible: "Version: 1.2.138"
 
 # Logout from App Center
-- tapOn: "Home"
 - tapOn:
     id: "com.android.systemui:id/home"
 - tapOn: "App Center"
+- tapOn:
+    id: "com.android.permissioncontroller:id/permission_allow_button"
 
 # Navigate to logout
 - tapOn:
@@ -107,9 +102,12 @@ appId: com.unplugged.store
     id: "com.android.systemui:id/home"
 
 # Verify UP Photos after logout
-- tapOn: "UP Photos"
-- assertVisible:
-    id: "android:id/text1"
+- swipe:
+    direction: UP
+- tapOn: "Cloud Photos"
+- assertVisible: "Not Connected"
+- assertVisible: "You are not connected to any user. Please connect a user and try again."
+- tapOn: "EXIT"
     
 # Final - Return home
 - tapOn:

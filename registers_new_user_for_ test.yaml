@@ -1,0 +1,34 @@
+appId: com.unplugged.store
+---
+# Test 10 - register_ new user_
+# 
+# This test:
+# - Registers a new user with random username (tstupl + random number)
+# - Logs in to App Center
+- swipe:
+    direction: UP
+
+# Register to app center with new user
+- tapOn: "App Center"
+- tapOn: "Create an account"
+- tapOn: "Username*"
+- inputText: "tstupl${Math.floor(Math.random() * 100000)}"
+- tapOn: "Email*"
+- inputText: "lilach@unplugged.com"
+- scroll
+- tapOn: "Password*"
+- inputText: "Lilach123!"
+- tapOn: "Confirm password*"
+- inputText: "Lilach123!"
+- tapOn: "I accept the"
+- tapOn: "Subscribe to Email Updates & Privacy Tips"
+- scroll
+- tapOn: "SIGN UP"
+- tapOn: "OK"
+- tapOn: "NO THANKS"
+- tapOn: "Password"
+- inputText: "Lilach123!"
+- tapOn:
+    id: "com.unplugged.store:id/login_btn"
+- waitForAnimationToEnd
+- pressKey: Home

@@ -5,6 +5,17 @@ appId: com.unplugged.store
 # - "29.8 GB of 10 GB used"
 # - "0 MB free"
 # - "Upgrade\nStorage limit exceeded"
+# - Verify the red banner is not clickable
+
+# Clear Cloud Photos data first
+- swipe:
+    direction: UP
+- longPressOn: "Cloud Photos"
+- tapOn: "App Info"
+- tapOn: "Storage & cache"
+- tapOn: "CLEAR STORAGE"
+- tapOn: "DELETE"
+- pressKey: Home
 
 # Clear App Center data first
 - pressKey: Home
@@ -27,18 +38,22 @@ appId: com.unplugged.store
 # Handle password save popup
 - tapOn: "NO THANKS"
 
+- tapOn: "ALLOW"
 # Return home
 - pressKey: Home
 
-# Launch UP Photos (Ente app)
-- tapOn: "UP Photos"
+- swipe:
+    direction: UP
+# Launch Cloud Photos (Ente app)
+- tapOn: "Cloud Photos"
 
 # Verify permission screen
-- assertVisible: "Up Photos needs permission to preserve your photos"
+- assertVisible: "Cloud photos needs permission to preserve your photos"
 
 # Continue through setup
 - tapOn: "Continue"
 
+- tapOn: "ALLOW ALL"
 # Wait for page transitions
 - waitForAnimationToEnd
 - waitForAnimationToEnd
@@ -61,26 +76,9 @@ appId: com.unplugged.store
 - assertVisible: "29.8 GB of 10 GB used"
 - assertVisible: "0 MB free"
 
-# # Wait a little bit
-# - waitForAnimationToEnd
-# 
-# # Tap to see upgrade message
-# - tapOn:
-#     point: "8%,7%"
-# 
-# # Verify upgrade message for storage limit exceeded
-# - assertVisible: "Upgrade\nStorage limit exceeded"
-
-# Close the upgrade message
-# - tapOn:
-#     point: "7%,7%"
-
+- tapOn: "Home"
 # Test completed - logout
-- tapOn:
-    id: "com.android.systemui:id/home"
 - tapOn: "App Center"
-- tapOn:
-    id: "com.android.permissioncontroller:id/permission_allow_button"
 
 # Navigate to logout
 - tapOn:
@@ -100,3 +98,17 @@ appId: com.unplugged.store
 # Return home
 - tapOn:
     id: "com.android.systemui:id/home"
+
+- swipe:
+    direction: UP
+    duration: 400
+# Launch Cloud Photos (Ente app)
+- tapOn: "Cloud Photos"
+- assertVisible: "Not Connected"
+- assertVisible: "You are not connected to any user. Please connect a user and try again."
+- tapOn: "EXIT"
+    
+# Final - Return home
+- tapOn:
+    id: "com.android.systemui:id/home"
+- tapOn: "Back"
