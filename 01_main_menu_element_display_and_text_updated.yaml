@@ -76,7 +76,8 @@ appId: com.unplugged.store
 - assertVisible: "General"
 - assertVisible: "Support"
 - assertVisible: "About"
-- assertVisible: "Version: 1.2.138"
+- assertVisible:
+    text: "Version: \\d+\\.\\d+\\.\\d+"
 
 # Logout from App Center
 - tapOn:

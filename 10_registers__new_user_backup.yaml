@@ -111,7 +111,7 @@ appId: com.unplugged.store
 - assertVisible: "General"
 - assertVisible: "Support"
 - assertVisible: "About"
-- assertVisible: "Version: 1.2.138"
+- assertVisible: "Version: \\d+\\.\\d+\\.\\d+"
 - tapOn: "Home"
 
 

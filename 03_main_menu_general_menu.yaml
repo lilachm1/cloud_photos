@@ -92,7 +92,9 @@ appId: com.unplugged.store
 - tapOn:
     point: "86%,46%"  # Toggle "Birthdays" OFF
 - tapOn:
-    point: "7%,7%"  # Back to General menu
+    point: "5%,8%"  # Back arrow (adjusted position)
+- waitForAnimationToEnd
+- waitForAnimationToEnd
 # Navigate Widgets
 - tapOn: "Widgets"
 - assertVisible: "Widgets"
