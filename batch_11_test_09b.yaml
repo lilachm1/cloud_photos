@@ -1,4 +1,4 @@
-appId: com.unplugged.photos
+appId: com.unplugged.store
 ---
 # Batch 11: Test 09b - Grand Permission Dont Allow
 - runFlow: "09b_grand_permission_dont_allow.yaml"

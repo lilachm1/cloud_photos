@@ -1,4 +1,4 @@
-appId: com.unplugged.photos
+appId: com.unplugged.store
 ---
 # Batch 05: Test 05 - Main Menu Support
 - runFlow: "05_main_menu_support.yaml"

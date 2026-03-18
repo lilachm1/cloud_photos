@@ -1,4 +1,4 @@
-appId: com.unplugged.photos
+appId: com.unplugged.store
 ---
 # Batch 15: Test 14a - Gallery View Click Photo Verify Top Menu
 - runFlow: "14a_gallery_view_when_click_on_a_photo_verify_top_menu.yaml"

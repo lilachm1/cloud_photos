@@ -1,4 +1,4 @@
-appId: com.unplugged.photos
+appId: com.unplugged.store
 ---
 # Batch 12: Test 10 - Registers New User Backup
 - runFlow: "10_registers__new_user_backup.yaml"

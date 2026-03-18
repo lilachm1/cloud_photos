@@ -1,4 +1,4 @@
-appId: com.unplugged.photos
+appId: com.unplugged.store
 ---
 # Batch 07: Test 07 - Login Basic User Storage Limit
 - runFlow: "07_login_basic_user_storage_limit.yaml"

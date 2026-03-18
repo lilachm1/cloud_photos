@@ -1,4 +1,4 @@
-appId: com.unplugged.photos
+appId: com.unplugged.store
 ---
 # Batch 09: Test 09 - Grand Permission Popup First Login Allow All
 - runFlow: "09_grand_permission_popup_first_login_allow_all.yaml"

@@ -2,10 +2,15 @@
 
 ## Project Info
 - **Path:** C:\Automation\cloud_photos_automation_temp
-- **App ID:** com.unplugged.photos
+- **App ID:** com.unplugged.store (tests use App Center to login, then test Cloud Photos)
 - **Maestro Path:** C:\maestro\maestro\bin\maestro.bat
 
 ## Test Fixes
+
+### Batch Files appId Fix (2026-03-18)
+- **Issue:** All batch files had `appId: com.unplugged.photos` but test files use `appId: com.unplugged.store`
+- **Fix:** Changed all 18 batch files from `com.unplugged.photos` to `com.unplugged.store`
+- **Affected files:** batch_01 through batch_18
 
 ### 01_main_menu_element_display_and_text_updated.yaml
 - Fixed: Changed version assertion from hardcoded `"Version: 1.2.138"` to regex `"Version: \\d+\\.\\d+\\.\\d+"` for flexible version matching
