@@ -1,0 +1,4 @@
+appId: com.unplugged.photos
+---
+# Batch 08: Test 08 - Login Basic User
+- runFlow: "08_login_basic_user.yaml"

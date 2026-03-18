@@ -1,0 +1,4 @@
+appId: com.unplugged.photos
+---
+# Batch 17: Test 14c - Gallery View Click Photo Verify Bottom Action Bar (Part 2)
+- runFlow: "14c_gallery_view_when_click_on_a_photo_verify_bottom_action_bar.yaml"

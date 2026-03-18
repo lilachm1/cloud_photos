@@ -1,0 +1,4 @@
+appId: com.unplugged.photos
+---
+# Batch 14: Test 13 - Offline Error Handling During Upload LegalInfo Pages
+- runFlow: "13_offline_error_handling_during_upload_legalInfo_pages.yaml"
