@@ -3,30 +3,24 @@ appId: com.unplugged.store
 # Test 01: Main Menu Element Display and Text Verification
 # 
 # This test:
-# - Clears App Center data and logs in with tstupl526
+# - Clears UP Account data and logs in with tstupl526
 # - Opens UP Photos and skips backup setup
 # - Opens sidebar menu and verifies all elements and text present on the main page
-# - Logs out from App Center
+# - Logs out from UP Account
 
-# Clear App Center data first
+# Navigate to UP Account
 - pressKey: Home
-- longPressOn: "App Center"
-- waitForAnimationToEnd
-- tapOn:
-    text: "(App info|App Info|Application info|Info)"
-    index: 0
-- tapOn: "Storage & cache"
-- tapOn: "CLEAR STORAGE"
-- tapOn: "DELETE"
-- pressKey: Home
+- swipe:
+    direction: UP
 
-# Login via App Center → Test Cloud Photos
-- tapOn: "App Center"
+# Login via UP Account → Test Cloud Photos
+- tapOn: "UP Account"
 - tapOn: "Login"
 - tapOn: "Username"
 - inputText: "tstupl526"
 - tapOn: "Password"
 - inputText: "Lilach123!"
+- hideKeyboard
 - tapOn: "Login"
 
 # Allow permissions
@@ -79,37 +73,25 @@ appId: com.unplugged.store
 - assertVisible:
     text: "Version: \\d+\\.\\d+\\.\\d+"
 
-# Logout from App Center
-- tapOn:
-    id: "com.android.systemui:id/home"
-- tapOn: "App Center"
-- tapOn:
-    id: "com.android.permissioncontroller:id/permission_allow_button"
+- tapOn: "Home"
 
-# Navigate to logout
-- tapOn:
-    id: "com.unplugged.store:id/user_avatar_iv"
-- tapOn:
-    id: "com.unplugged.store:id/nav_header_manage_account"
-    
+# Go home and logout
+- swipe:
+    direction: UP
+- tapOn: "UP Account"
+- waitForAnimationToEnd
+
 # Perform logout
-- tapOn:
-    id: "com.unplugged.store:id/logout_tv"
+- tapOn: "Logout"
 - tapOn:
     id: "android:id/button1"
+- tapOn: "Home"
+- tapOn: "Back"
 
-# Return home and verify UP Photos
-- tapOn:
-    id: "com.android.systemui:id/home"
-
-# Verify UP Photos after logout
+# Verify Cloud Photos after logout
 - swipe:
     direction: UP
 - tapOn: "Cloud Photos"
-- assertVisible: "Not Connected"
-- assertVisible: "You are not connected to any user. Please connect a user and try again."
-- tapOn: "EXIT"
-    
-# Final - Return home
-- tapOn:
-    id: "com.android.systemui:id/home"
+- assertVisible: "Register"
+- tapOn: "Home"
+- tapOn: "Back"

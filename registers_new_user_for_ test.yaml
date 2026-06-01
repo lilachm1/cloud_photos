@@ -4,12 +4,12 @@ appId: com.unplugged.store
 # 
 # This test:
 # - Registers a new user with random username (tstupl + random number)
-# - Logs in to App Center
+# - Logs in to UP Account
 - swipe:
     direction: UP
 
 # Register to app center with new user
-- tapOn: "App Center"
+- tapOn: "UP Account"
 - tapOn: "Create an account"
 - tapOn: "Username*"
 - inputText: "tstupl${Math.floor(Math.random() * 100000)}"

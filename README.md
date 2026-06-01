@@ -1,5 +1,38 @@
 # UP Photos Automation Testing with Maestro
 
+## What is Maestro?
+Maestro is a mobile test automation framework that uses ADB to control the
+Android device. Test steps are written in simple YAML files.
+
+## Why Maestro over Appium?
+1. **Easy setup**        - one install command, no server to run
+2. **Simple to write**   - YAML steps, no coding knowledge needed
+3. **Easy to read**      - anyone on the team can understand the tests
+4. **No boilerplate**    - no test classes, no driver setup, just the steps
+5. **Smart waiting**     - automatically waits for elements, no manual delays
+6. **Visual debugger**   - Maestro Studio lets you see the app live and build tests
+7. **Runs instantly**    - no compilation or build step needed
+8. **Flexible**          - can combine with Python scripts for complex cases
+
+## Appium vs Maestro Example (same test - tap LOGIN and verify)
+
+**Appium (Python):**
+```python
+driver = webdriver.Remote(...)
+btn = driver.find_element(AppiumBy.ACCESSIBILITY_ID, "LOGIN")
+btn.click()
+result = driver.find_element(AppiumBy.ACCESSIBILITY_ID, "UP Account")
+self.assertTrue(result.is_displayed())
+```
+
+**Maestro (YAML):**
+```yaml
+- tapOn: "LOGIN"
+- assertVisible: "UP Account"
+```
+
+---
+
 ## Table of Contents
 - [Why Maestro?](#why-maestro)
 - [Prerequisites](#prerequisites)
@@ -45,16 +78,16 @@ We chose **Maestro** over traditional automation frameworks like Python with Pyt
 ## Prerequisites
 
 ### Windows
-- **Windows 10/11** (64-bit)
-- **Android device** with USB debugging enabled
-- **USB cable** to connect phone to computer
-- **Admin rights** on your computer
+- Windows 10/11 (64-bit)
+- Android device with USB debugging enabled
+- USB cable to connect phone to computer
+- Admin rights on your computer
 
 ### macOS
-- **macOS 10.15** (Catalina) or later
-- **Android device** with USB debugging enabled (or iOS device for iOS testing)
-- **USB cable** to connect phone to computer
-- **Homebrew** (recommended for easy installation)
+- macOS 10.15 (Catalina) or later
+- Android device with USB debugging enabled (or iOS device for iOS testing)
+- USB cable to connect phone to computer
+- Homebrew (recommended for easy installation)
 
 ---
 
@@ -66,36 +99,35 @@ We chose **Maestro** over traditional automation frameworks like Python with Pyt
 
 #### Option 1: Using Chocolatey (Recommended)
 
-1. **Install Chocolatey** (if not already installed):
+1. Install Chocolatey (if not already installed):
    - Open PowerShell as Administrator
    - Run:
-     ```powershell
+     ```
      Set-ExecutionPolicy Bypass -Scope Process -Force; [System.Net.ServicePointManager]::SecurityProtocol = [System.Net.ServicePointManager]::SecurityProtocol -bor 3072; iex ((New-Object System.Net.WebClient).DownloadString('https://community.chocolatey.org/install.ps1'))
      ```
 
-2. **Install Maestro**:
-   ```powershell
+2. Install Maestro:
+   ```
    choco install maestro
    ```
 
-3. **Verify installation**:
-   ```cmd
+3. Verify installation:
+   ```
    maestro --version
    ```
 
 #### Option 2: Manual Installation
 
 1. Download Maestro from: https://maestro.mobile.dev
-2. Extract to a folder (e.g., `C:\maestro`)
+2. Extract to a folder (e.g., C:\maestro)
 3. Add to system PATH:
    - Right-click "This PC" → Properties → Advanced System Settings
    - Click "Environment Variables"
    - Edit "Path" under System Variables
    - Add the Maestro folder path
    - Click OK to save
-
-4. **Verify installation**:
-   ```cmd
+4. Verify installation:
+   ```
    maestro --version
    ```
 
@@ -103,28 +135,27 @@ We chose **Maestro** over traditional automation frameworks like Python with Pyt
 
 #### Option 1: Install Android SDK Platform Tools (Recommended)
 
-1. **Download Platform Tools**:
+1. Download Platform Tools:
    - Go to: https://developer.android.com/studio/releases/platform-tools
    - Download "SDK Platform-Tools for Windows"
 
-2. **Extract the ZIP file**:
-   - Extract to a permanent location (e.g., `C:\platform-tools`)
+2. Extract the ZIP file:
+   - Extract to a permanent location (e.g., C:\platform-tools)
 
-3. **Add to System PATH**:
+3. Add to System PATH:
    - Right-click "This PC" → Properties → Advanced System Settings
    - Click "Environment Variables"
    - Edit "Path" under System Variables
-   - Add: `C:\platform-tools` (or your extraction path)
+   - Add: C:\platform-tools (or your extraction path)
    - Click OK to save
 
-4. **Verify installation**:
-   ```cmd
+4. Verify installation:
+   ```
    adb version
    ```
 
 #### Option 2: Using Chocolatey
-
-```powershell
+```
 choco install adb
 ```
 
@@ -136,75 +167,73 @@ choco install adb
 
 #### Option 1: Using Homebrew (Recommended)
 
-1. **Install Homebrew** (if not already installed):
-   ```bash
+1. Install Homebrew (if not already installed):
+   ```
    /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
    ```
 
-2. **Install Maestro**:
-   ```bash
+2. Install Maestro:
+   ```
    brew tap mobile-dev-inc/tap
    brew install maestro
    ```
 
-3. **Verify installation**:
-   ```bash
+3. Verify installation:
+   ```
    maestro --version
    ```
 
 #### Option 2: Using curl
-
-```bash
+```
 curl -Ls "https://get.maestro.mobile.dev" | bash
 ```
 
-After installation, add Maestro to your PATH by adding this to your `~/.zshrc` or `~/.bash_profile`:
-```bash
+After installation, add Maestro to your PATH by adding this to your ~/.zshrc or ~/.bash_profile:
+```
 export PATH="$PATH:$HOME/.maestro/bin"
 ```
 
 Then reload your shell:
-```bash
+```
 source ~/.zshrc  # or source ~/.bash_profile
 ```
 
-**Verify installation**:
-```bash
+Verify installation:
+```
 maestro --version
 ```
 
 ### Installing ADB on macOS
 
 #### Option 1: Using Homebrew (Recommended)
-
-```bash
+```
 brew install android-platform-tools
 ```
 
-**Verify installation**:
-```bash
+Verify installation:
+```
 adb version
 ```
 
 #### Option 2: Manual Installation
 
-1. **Download Platform Tools**:
+1. Download Platform Tools:
    - Go to: https://developer.android.com/studio/releases/platform-tools
    - Download "SDK Platform-Tools for Mac"
 
-2. **Extract and move to a permanent location**:
-   ```bash
+2. Extract and move to a permanent location:
+   ```
    unzip platform-tools-*.zip
    sudo mv platform-tools /usr/local/
    ```
 
-3. **Add to PATH** (add to `~/.zshrc` or `~/.bash_profile`):
-   ```bash
+3. Add to PATH (add to ~/.zshrc or ~/.bash_profile):
+   ```
    export PATH="$PATH:/usr/local/platform-tools"
    ```
 
-4. **Reload shell and verify**:
-   ```bash
+4. Reload shell and verify:
+   ```
    source ~/.zshrc
    adb version
    ```
@@ -215,18 +244,17 @@ adb version
 
 ### 1. Enable USB Debugging on Your Android Device
 
-1. Go to **Settings** → **About Phone**
-2. Tap **Build Number** 7 times to enable Developer Mode
-3. Go back to **Settings** → **Developer Options**
-4. Enable **USB Debugging**
+1. Go to Settings → About Phone
+2. Tap Build Number 7 times to enable Developer Mode
+3. Go back to Settings → Developer Options
+4. Enable USB Debugging
 5. Connect your phone via USB
 6. Accept the "Allow USB debugging" popup on your phone
 
 ### 2. Verify Device Connection
 
-**Windows CMD or macOS Terminal**:
-
-```bash
+Windows CMD or macOS Terminal:
+```
 adb kill-server
 adb start-server
 adb devices
@@ -247,30 +275,29 @@ If it says "unauthorized":
 
 ## Running Tests
 
-### Running Tests on Windows
+## Running Tests on Windows
 
-#### Method 1: Run from Command Line
+### Method 1: Run from Command Line
 
-1. **Open CMD** (Command Prompt)
+1. Open CMD (Command Prompt)
 
-2. **Navigate to your test folder**:
-   ```cmd
+2. Navigate to your test folder:
+   ```
    cd C:\path\to\your\tests
    ```
 
-3. **Run a test**:
-   ```cmd
+3. Run a test:
+   ```
    maestro test 12-remove_sentry_tracker_from_up_photos.yaml
    ```
 
-4. **Run all tests in a folder**:
-   ```cmd
+4. Run all tests in a folder:
+   ```
    maestro test .
    ```
 
-#### Method 2: Run Specific Tests
-
-```cmd
+### Method 2: Run Specific Tests
+```
 # Run a specific test
 maestro test 01_main_menu_element_display_and_text.yaml
 
@@ -280,30 +307,29 @@ maestro test --debug 12-remove_sentry_tracker_from_up_photos.yaml
 
 ---
 
-### Running Tests on macOS
+## Running Tests on macOS
 
-#### Method 1: Run from Terminal
+### Method 1: Run from Terminal
 
-1. **Open Terminal**
+1. Open Terminal
 
-2. **Navigate to your test folder**:
-   ```bash
+2. Navigate to your test folder:
+   ```
    cd /path/to/your/tests
    ```
 
-3. **Run a test**:
-   ```bash
+3. Run a test:
+   ```
    maestro test 12-remove_sentry_tracker_from_up_photos.yaml
    ```
 
-4. **Run all tests in a folder**:
-   ```bash
+4. Run all tests in a folder:
+   ```
    maestro test .
    ```
 
-#### Method 2: Run Specific Tests
-
-```bash
+### Method 2: Run Specific Tests
+```
 # Run a specific test
 maestro test 01_main_menu_element_display_and_text.yaml
 
@@ -318,44 +344,34 @@ maestro test --format html 12-remove_sentry_tracker_from_up_photos.yaml
 
 ## Maestro Studio
 
-Maestro Studio provides a **visual interface** for creating and debugging tests.
+Maestro Studio provides a visual interface for creating and debugging tests.
 
 ### Launching Maestro Studio
 
 #### Windows
-
-1. **Open a new CMD window**
-
-2. **Run**:
-   ```cmd
+1. Open a new CMD window
+2. Run:
+   ```
    maestro studio
    ```
-
-3. A browser window will automatically open at: `http://localhost:9999`
-
-4. **Keep the CMD window open** while using Studio!
+3. A browser window will automatically open at: http://localhost:9999
+4. Keep the CMD window open while using Studio!
 
 #### macOS
-
-1. **Open a new Terminal window**
-
-2. **Run**:
-   ```bash
+1. Open a new Terminal window
+2. Run:
+   ```
    maestro studio
    ```
+3. A browser window will automatically open at: http://localhost:9999
+4. Keep the Terminal window open while using Studio!
 
-3. A browser window will automatically open at: `http://localhost:9999`
-
-4. **Keep the Terminal window open** while using Studio!
-
-### Alternative: Open Browser Manually
-
+#### Alternative: Open Browser Manually
 If the browser doesn't open automatically:
 1. Open your web browser
-2. Navigate to: `http://localhost:9999`
+2. Navigate to: http://localhost:9999
 
 ### Using Maestro Studio
-
 - **Record actions**: Interact with your app and Maestro captures the steps
 - **Live testing**: See results in real-time
 - **Element inspection**: Find IDs and properties of UI elements
@@ -367,15 +383,15 @@ If the browser doesn't open automatically:
 
 Maestro can automate:
 
-✅ **Taps** - Button clicks, menu selections  
-✅ **Text Input** - Forms, search bars, login fields  
-✅ **Swipes** - Scrolling, swiping between screens  
-✅ **App Launch** - Opening specific apps  
-✅ **Assertions** - Verify text/elements appear or don't appear  
-✅ **Waits** - Wait for elements to load  
-✅ **Back/Home buttons** - Navigation actions  
-✅ **Screenshots** - Capture screen at any point  
-✅ **Long Press** - Hold buttons, open context menus  
+✅ **Taps** - Button clicks, menu selections
+✅ **Text Input** - Forms, search bars, login fields
+✅ **Swipes** - Scrolling, swiping between screens
+✅ **App Launch** - Opening specific apps
+✅ **Assertions** - Verify text/elements appear or don't appear
+✅ **Waits** - Wait for elements to load
+✅ **Back/Home buttons** - Navigation actions
+✅ **Screenshots** - Capture screen at any point
+✅ **Long Press** - Hold buttons, open context menus
 
 ---
 
@@ -396,7 +412,7 @@ project/
 ## Troubleshooting
 
 ### Device Not Detected (Windows & macOS)
-```bash
+```
 adb kill-server
 adb start-server
 adb devices
@@ -404,17 +420,17 @@ adb devices
 - Make sure USB debugging is enabled
 - Try a different USB cable
 - Check phone screen for authorization popup
-- **macOS only**: You may need to install Google USB Driver
+- macOS only: You may need to install Google USB Driver
 
 ### Maestro Command Not Found
 
-**Windows**:
+**Windows:**
 - Verify Maestro is in your system PATH
 - Restart CMD after adding to PATH
 - Run `maestro --version` to verify
 
-**macOS**:
-- Make sure you added Maestro to PATH in `~/.zshrc` or `~/.bash_profile`
+**macOS:**
+- Make sure you added Maestro to PATH in ~/.zshrc or ~/.bash_profile
 - Run `source ~/.zshrc` to reload
 - Verify with `maestro --version`
 
@@ -425,7 +441,7 @@ adb devices
 
 ### Permission Issues on macOS
 If you get permission errors:
-```bash
+```
 sudo maestro test your-test.yaml
 ```
 Or grant Terminal full disk access:
@@ -447,8 +463,8 @@ Or grant Terminal full disk access:
 - Always keep your phone unlocked during test execution
 - Tests run faster with animations disabled on your device (Developer Options → Animation Scale → Off)
 - Use Maestro Studio for debugging failing tests
-- **macOS users**: You can test both Android and iOS devices!
+- macOS users: You can test both Android and iOS devices!
 
 ---
 
-**Happy Testing! 🎉**
+Happy Testing! 🎉

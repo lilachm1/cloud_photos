@@ -1,4 +1,5 @@
 appId: com.unplugged.store
 ---
 # Batch 11: Test 09b - Grand Permission Dont Allow
+- clearState
 - runFlow: "09b_grand_permission_dont_allow.yaml"

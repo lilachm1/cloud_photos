@@ -5,29 +5,15 @@ appId: com.unplugged.store
 # This test:
 # Run an antivirus scan and verify that there is no Sentry tracker in Cloud Photos.
 
-# Login via App Center with Premium User credentials
-- tapOn: "App Center"
-- tapOn: "Login"
-- tapOn: "Username"
-- inputText: "tstupl526"
-- tapOn: "Password"
-- inputText: "Lilach123!"
-- tapOn: "Login"
-
-# Handle password save popup
-- tapOn: "NO THANKS"
-
-# Return home
-- pressKey: Home
 
 # Launch Antivirus app (com.unplugged.antivirus)
+- tapOn: "Home"
 - swipe:
     direction: UP
 - tapOn: "Antivirus"
-- tapOn: "Get Started"
+- tapOn: "Start Scan"
 - waitForAnimationToEnd
 - tapOn: "Quick Scan"
-- tapOn: "Start Scan"
 - waitForAnimationToEnd
 
 # Wait for scan to complete and verify all scanners finished
@@ -67,30 +53,6 @@ appId: com.unplugged.store
 - scroll
 - scroll
 - assertNotVisible: "Cloud Photos"
-
-- pressKey: Home
-
-# Logout from App Center
-- tapOn: "App Center"
-#- tapOn:
-  #  id: "com.android.permissioncontroller:id/permission_allow_button"
-
-# Navigate to logout
-- tapOn:
-    id: "com.unplugged.store:id/user_avatar_iv"
-- tapOn:
-    id: "com.unplugged.store:id/nav_header_manage_account"
-- scroll
-
-
-# Perform logout
-- tapOn:
-    id: "com.unplugged.store:id/logout_tv"
-- tapOn:
-    id: "android:id/button1"
-
-# Return home and verify Cloud Photos
-- tapOn:
-    id: "com.android.systemui:id/home"
+- tapOn: "Home"
 - tapOn: "Back"
 

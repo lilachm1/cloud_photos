@@ -7,38 +7,22 @@ appId: com.unplugged.store
 # - "Upgrade\nStorage limit exceeded"
 # - Verify the red banner is not clickable
 
-# Clear Cloud Photos data first
+# Login via UP Account with Basic User credentials
+- pressKey: Home
 - swipe:
     direction: UP
-- longPressOn: "Cloud Photos"
-- tapOn: "App Info"
-- tapOn: "Storage & cache"
-- tapOn: "CLEAR STORAGE"
-- tapOn: "DELETE"
-- pressKey: Home
-
-# Clear App Center data first
-- pressKey: Home
-- longPressOn: "App Center"
-- tapOn: "App info"
-- tapOn: "Storage & cache"
-- tapOn: "CLEAR STORAGE"
-- tapOn: "DELETE"
-- pressKey: Home
-
-# Login via App Center with Basic User credentials
-- tapOn: "App Center"
+- tapOn: "UP Account"
 - tapOn: "Login"
 - tapOn: "Username"
 - inputText: "tstupl497"
 - tapOn: "Password"
 - inputText: "Lilach123!"
+- hideKeyboard
 - tapOn: "Login"
 
 # Handle password save popup
 - tapOn: "NO THANKS"
 
-- tapOn: "ALLOW"
 # Return home
 - pressKey: Home
 
@@ -53,7 +37,6 @@ appId: com.unplugged.store
 # Continue through setup
 - tapOn: "Continue"
 
-- tapOn: "ALLOW ALL"
 # Wait for page transitions
 - waitForAnimationToEnd
 - waitForAnimationToEnd
@@ -77,38 +60,26 @@ appId: com.unplugged.store
 - assertVisible: "0 MB free"
 
 - tapOn: "Home"
-# Test completed - logout
-- tapOn: "App Center"
 
-# Navigate to logout
-- tapOn:
-    id: "com.unplugged.store:id/user_avatar_iv"
-- tapOn:
-    id: "com.unplugged.store:id/nav_header_manage_account"
-
-# Scroll down to see logout button
-- scroll
-
-# Perform logout
-- tapOn:
-    id: "com.unplugged.store:id/logout_tv"
-- tapOn:
-    id: "android:id/button1"
-
-# Return home
-- tapOn:
-    id: "com.android.systemui:id/home"
-
+# Go home and logout
 - swipe:
     direction: UP
-    duration: 400
-# Launch Cloud Photos (Ente app)
-- tapOn: "Cloud Photos"
-- assertVisible: "Not Connected"
-- assertVisible: "You are not connected to any user. Please connect a user and try again."
-- tapOn: "EXIT"
-    
-# Final - Return home
+- tapOn: "UP Account"
+- waitForAnimationToEnd
+- swipe:
+    direction: UP
+
+# Perform logout
+- tapOn: "Logout"
 - tapOn:
-    id: "com.android.systemui:id/home"
+    id: "android:id/button1"
+- tapOn: "Home"
+- tapOn: "Back"
+
+# Verify Cloud Photos after logout
+- swipe:
+    direction: UP
+- tapOn: "Cloud Photos"
+- assertVisible: "Register"
+- tapOn: "Home"
 - tapOn: "Back"

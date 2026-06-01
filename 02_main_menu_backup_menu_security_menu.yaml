@@ -4,29 +4,24 @@ appId: com.unplugged.store
 # Backup menu, Security menu
 
 # This test:
-# - Clears App Center data and logs in with tstupl526
+# - Clears Account manager  data and logs in with tstupl526
 # - Opens Cloud Photos and skips backup setup
 # - Opens sidebar menu (7%,7%)
 # - Navigates through Backup menu and all submenus
 # - Navigates through Security menu (App lock, Active sessions)
-# - Logs out from App Center
+# - Logs out from account manager
 
-# Clear App Center data first
+# Login via Account manager → Test Cloud Photos
 - pressKey: Home
-- longPressOn: "App Center"
-- tapOn: "App info"
-- tapOn: "Storage & cache"
-- tapOn: "CLEAR STORAGE"
-- tapOn: "DELETE"
-- pressKey: Home
-
-# Login via App Center → Test Cloud Photos
-- tapOn: "App Center"
+- swipe:
+    direction: UP
+- tapOn: "UP Account"
 - tapOn: "Login"
 - tapOn: "Username"
 - inputText: "tstupl526"
 - tapOn: "Password"
 - inputText: "Lilach123!"
+- hideKeyboard
 - tapOn: "Login"
 
 # Allow permissions
@@ -41,7 +36,6 @@ appId: com.unplugged.store
 # Swipe up to reveal apps
 - swipe:
     direction: UP
-    duration: 400
 
 # Switch to Cloud Photos - NO CRASH!
 - tapOn: "Cloud Photos"
@@ -119,43 +113,27 @@ appId: com.unplugged.store
 - tapOn: "View active sessions"
 - tapOn:
     text: "This device.*"
-- tapOn: "Back"
+- tapOn:
+    id: "com.android.systemui:id/back"
+- tapOn: "Home"
 
 # Go home and logout
-- tapOn:
-    id: "com.android.systemui:id/home"
-- tapOn: "App Center"
-- tapOn:
-    id: "com.android.permissioncontroller:id/permission_allow_button"
-
-# Navigate to logout
-- tapOn:
-    id: "com.unplugged.store:id/user_avatar_iv"
-- tapOn:
-    id: "com.unplugged.store:id/nav_header_manage_account"
-
-# Scroll down to see logout button
-- scroll
+- swipe:
+    direction: UP
+- tapOn: "UP Account"
+- waitForAnimationToEnd
 
 # Perform logout
-- tapOn:
-    id: "com.unplugged.store:id/logout_tv"
+- tapOn: "Logout"
 - tapOn:
     id: "android:id/button1"
-
-# Return home
-- tapOn:
-    id: "com.android.systemui:id/home"
+- tapOn: "Home"
+- tapOn: "Back"
 
 # Verify Cloud Photos after logout
 - swipe:
     direction: UP
-    duration: 400
 - tapOn: "Cloud Photos"
-- assertVisible: "Not Connected"
-- assertVisible: "You are not connected to any user. Please connect a user and try again."
-- tapOn: "EXIT"
-    
-# Final - Return home
-- tapOn:
-    id: "com.android.systemui:id/home"
+- assertVisible: "Register"
+- tapOn: "Home"
+- tapOn: "Back"

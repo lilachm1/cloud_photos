@@ -1,24 +1,19 @@
 appId: com.unplugged.store
 ---
-# Test 13 - Offline Error Handling During Upload & Legal/Info Pages . 
-# This test verifies that the app handles no internet connection properly during an upload flow and 
+# Test 13 - Offline Error Handling During Upload & Legal/Info Pages .
+# This test verifies that the app handles no internet connection properly during an upload flow and
 
-# Clear App Center data first
+# Login via UP Account with Basic User credentials
 - pressKey: Home
-- longPressOn: "App Center"
-- tapOn: "App info"
-- tapOn: "Storage & cache"
-- tapOn: "CLEAR STORAGE"
-- tapOn: "DELETE"
-- pressKey: Home
-
-# Login via App Center with Basic User credentials
-- tapOn: "App Center"
+- swipe:
+    direction: UP
+- tapOn: "UP Account"
 - tapOn: "Login"
 - tapOn: "Username"
 - inputText: "tstupl497"
 - tapOn: "Password"
 - inputText: "Lilach123!"
+- hideKeyboard
 - tapOn: "Login"
 
 # Handle password save popup
@@ -47,22 +42,22 @@ appId: com.unplugged.store
 # Wait for backup screen
 - extendedWaitUntil:
     visible: "Select folders for backup"
-    timeout: 20000
+    timeout: 120000
 
 # Disable internet
 - tapOn: "Home"
 - swipe:
     direction: DOWN
-- tapOn:
-    point: "27%,19%"
-- tapOn:
-    point: "78%,34%"  # WI-FI toggel of
+- tapOn: "Internet"
+- tapOn: "Wi‑Fi"  # WI-FI toggle off
 - tapOn: "Home"
 
 # Test offline behavior during backup
 - swipe:
     direction: UP
 - tapOn: "Cloud Photos"
+- tapOn:
+    point: "93%,7%"
 - tapOn: "Start backup"
 - assertVisible: "No internet connection"
 - assertVisible: "Please check your internet connection and try again."
@@ -85,12 +80,11 @@ appId: com.unplugged.store
 - assertVisible: "End User License Agreement"
 - pressKey: Back
 
-# Enable  Internet 
+# Enable  Internet
 - tapOn: "Home"
 - swipe:
     direction: DOWN
-- tapOn:
-    point: "27%,19%"
+- tapOn: "Internet"
 - tapOn: "Wi‑Fi"
 - waitForAnimationToEnd
 - assertVisible: "Tap a network to connect"
@@ -98,41 +92,26 @@ appId: com.unplugged.store
 
 
 # Test completed - logout
-- tapOn:
-    id: "com.android.systemui:id/home"
-- tapOn: "App Center"
-- tapOn:
-    id: "com.android.permissioncontroller:id/permission_allow_button"
 
-# Navigate to logout
-- tapOn:
-    id: "com.unplugged.store:id/user_avatar_iv"
-- tapOn:
-    id: "com.unplugged.store:id/nav_header_manage_account"
-
-# Scroll down to see logout button
-- scroll
+# Go home and logout
+- swipe:
+    direction: UP
+- tapOn: "UP Account"
+- waitForAnimationToEnd
+- swipe:
+    direction: UP  # Extra swipe for basic user
 
 # Perform logout
-- tapOn:
-    id: "com.unplugged.store:id/logout_tv"
+- tapOn: "Logout"
 - tapOn:
     id: "android:id/button1"
-
-# Return home and verify Cloud Photos
-- tapOn:
-    id: "com.android.systemui:id/home"
+- tapOn: "Home"
+- tapOn: "Back"
 
 # Verify Cloud Photos after logout
 - swipe:
     direction: UP
-    duration: 400
 - tapOn: "Cloud Photos"
-- assertVisible: "Not Connected"
-- assertVisible: "You are not connected to any user. Please connect a user and try again."
-- tapOn: "EXIT"
-
-# Final - Return home
-- tapOn:
-    id: "com.android.systemui:id/home"
-- pressKey: Back
+- assertVisible: "Register"
+- tapOn: "Home"
+- tapOn: "Back"

@@ -13,22 +13,17 @@ appId: com.unplugged.store
 # 9. Share - Verify sharing selected photos
 # 10. Select all - Verify selecting all photos and can download all the photos from Cloud Photos cloud
 
-# Clear App Center data first
+# Login via UP Account with Basic User credentials
 - pressKey: Home
-- longPressOn: "App Center"
-- tapOn: "App info"
-- tapOn: "Storage & cache"
-- tapOn: "CLEAR STORAGE"
-- tapOn: "DELETE"
-- pressKey: Home
-
-# Login via App Center with Basic User credentials
-- tapOn: "App Center"
+- swipe:
+    direction: UP
+- tapOn: "UP Account"
 - tapOn: "Login"
 - tapOn: "Username"
 - inputText: "tstupl497"
 - tapOn: "Password"
 - inputText: "Lilach123!"
+- hideKeyboard
 - tapOn: "Login"
 
 # Handle password save popup
@@ -177,41 +172,29 @@ appId: com.unplugged.store
 #     point: "7%,7%"
 
 # Test completed - logout
-- tapOn:
-    id: "com.android.systemui:id/home"
-- tapOn: "App Center"
-- tapOn:
-    id: "com.android.permissioncontroller:id/permission_allow_button"
+- tapOn: "Home"
 
-# Navigate to logout
-- tapOn:
-    id: "com.unplugged.store:id/user_avatar_iv"
-- tapOn:
-    id: "com.unplugged.store:id/nav_header_manage_account"
-
-# Scroll down to see logout button
-- scroll
+# Go home and logout
+- swipe:
+    direction: UP
+- tapOn: "UP Account"
+- waitForAnimationToEnd
+- swipe:
+    direction: UP  # Extra swipe for basic user
+- swipe:
+    direction: UP  # Extra swipe to reach logout button
 
 # Perform logout
-- tapOn:
-    id: "com.unplugged.store:id/logout_tv"
+- tapOn: "Logout"
 - tapOn:
     id: "android:id/button1"
-
-# Return home and verify Cloud Photos
-- tapOn:
-    id: "com.android.systemui:id/home"
+- tapOn: "Home"
+- tapOn: "Back"
 
 # Verify Cloud Photos after logout
 - swipe:
     direction: UP
-    duration: 400
 - tapOn: "Cloud Photos"
-- assertVisible: "Not Connected"
-- assertVisible: "You are not connected to any user. Please connect a user and try again."
-- tapOn: "EXIT"
-
-# Final - Return home
-- tapOn:
-    id: "com.android.systemui:id/home"
+- assertVisible: "Register"
+- tapOn: "Home"
 - tapOn: "Back"

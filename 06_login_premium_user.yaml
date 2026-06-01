@@ -5,22 +5,17 @@ appId: com.unplugged.store
 # - "0 MB of 1 TB used"
 # - "1 TB free"
 
-# Clear App Center data first
+# Login via UP Account with Premium User credentials
 - pressKey: Home
-- longPressOn: "App Center"
-- tapOn: "App info"
-- tapOn: "Storage & cache"
-- tapOn: "CLEAR STORAGE"
-- tapOn: "DELETE"
-- pressKey: Home
-
-# Login via App Center with Premium User credentials
-- tapOn: "App Center"
+- swipe:
+    direction: UP
+- tapOn: "UP Account"
 - tapOn: "Login"
 - tapOn: "Username"
 - inputText: "tstupl526"
 - tapOn: "Password"
 - inputText: "Lilach123!"
+- hideKeyboard
 - tapOn: "Login"
 
 # Handle password save popup
@@ -32,7 +27,6 @@ appId: com.unplugged.store
 # Swipe up to reveal apps
 - swipe:
     direction: UP
-    duration: 400
 
 # Launch Cloud Photos (Ente app)
 - tapOn: "Cloud Photos"
@@ -66,40 +60,25 @@ appId: com.unplugged.store
 - assertVisible: "1 TB free"
 
 # Test completed - logout
-- tapOn:
-    id: "com.android.systemui:id/home"
-- tapOn: "App Center"
-- tapOn:
-    id: "com.android.permissioncontroller:id/permission_allow_button"
+- tapOn: "Home"
 
-# Navigate to logout
-- tapOn:
-    id: "com.unplugged.store:id/user_avatar_iv"
-- tapOn:
-    id: "com.unplugged.store:id/nav_header_manage_account"
-
-# Scroll down to see logout button
-- scroll
+# Go home and logout
+- swipe:
+    direction: UP
+- tapOn: "UP Account"
+- waitForAnimationToEnd
 
 # Perform logout
-- tapOn:
-    id: "com.unplugged.store:id/logout_tv"
+- tapOn: "Logout"
 - tapOn:
     id: "android:id/button1"
-
-# Return home
-- tapOn:
-    id: "com.android.systemui:id/home"
+- tapOn: "Home"
+- tapOn: "Back"
 
 # Verify Cloud Photos after logout
 - swipe:
     direction: UP
-    duration: 400
 - tapOn: "Cloud Photos"
-- assertVisible: "Not Connected"
-- assertVisible: "You are not connected to any user. Please connect a user and try again."
-- tapOn: "EXIT"
-
-# Final - Return home
-- tapOn:
-    id: "com.android.systemui:id/home"
+- assertVisible: "Register"
+- tapOn: "Home"
+- tapOn: "Back"

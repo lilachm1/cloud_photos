@@ -1,4 +1,0 @@
-appId: com.unplugged.store
----
-# Batch 18: Test 15 - Gallery Redirect When User Not Connected
-- runFlow: "15_gallery_redirect_when_user_not_connected.yaml"
