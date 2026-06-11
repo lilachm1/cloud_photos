@@ -1,5 +1,4 @@
 appId: com.unplugged.store
 ---
 # Batch 07: Test 07 - Login Basic User Storage Limit
-- clearState
 - runFlow: "07_login_basic_user_storage_limit.yaml"

@@ -1,5 +1,4 @@
 appId: com.unplugged.store
 ---
 # Batch 14: Test 13 - Offline Error Handling During Upload LegalInfo Pages
-- clearState
 - runFlow: "13_offline_error_handling_during_upload_legalInfo_pages.yaml"

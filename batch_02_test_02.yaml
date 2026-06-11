@@ -1,5 +1,4 @@
 appId: com.unplugged.store
 ---
 # Batch 02: Test 02 - Main Menu Backup Menu Security Menu
-- clearState
 - runFlow: "02_main_menu_backup_menu_security_menu.yaml"

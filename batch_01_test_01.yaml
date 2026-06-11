@@ -1,5 +1,4 @@
 appId: com.unplugged.store
 ---
 # Batch 01: Test 01 - Main Menu Element Display and Text
-- clearState
 - runFlow: "01_main_menu_element_display_and_text_updated.yaml"

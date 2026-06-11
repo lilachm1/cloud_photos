@@ -1,5 +1,4 @@
 appId: com.unplugged.store
 ---
 # Batch 10: Test 09a - Grand Permission Select Photos Videos
-- clearState
 - runFlow: "09a_grand_permission_select_photos_videos.yaml"

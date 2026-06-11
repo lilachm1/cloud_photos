@@ -10,10 +10,8 @@ appId: com.unplugged.store
 # - Logs out from UP Account
 
 # Login via UP Account → Test Cloud Photos
-- pressKey: Home
-- swipe:
-    direction: UP
-- tapOn: "UP Account"
+- launchApp:
+    appId: com.unplugged.account
 - tapOn: "Login"
 - tapOn: "Username"
 - inputText: "tstupl526"
@@ -25,15 +23,9 @@ appId: com.unplugged.store
 # Handle password save popup
 - tapOn: "NO THANKS"
 
-# Tap middle button (home/recents)
-- pressKey: Home
-
-# Swipe up to reveal apps
-- swipe:
-    direction: UP
-
-# Switch to Cloud Photos - NO CRASH!
-- tapOn: "Cloud Photos"
+# Switch to Cloud Photos
+- launchApp:
+    appId: com.unplugged.photos
 
 # Verify we're on the permission screen
 - assertVisible: "Cloud photos needs permission to preserve your photos"
@@ -61,30 +53,25 @@ appId: com.unplugged.store
 - assertVisible: "Get Support"
 - tapOn: "Back"
 - tapOn: "Back"
-- swipe:
-    direction: UP
-- tapOn: "Cloud Photos"
+- launchApp:
+    appId: com.unplugged.photos
 
 # ===== CLEANUP AND LOGOUT =====
-- tapOn: "Home"
+- stopApp: com.unplugged.photos
 
 # Go home and logout
-- swipe:
-    direction: UP
-- tapOn: "UP Account"
+- launchApp:
+    appId: com.unplugged.account
 - waitForAnimationToEnd
 
 # Perform logout
 - tapOn: "Logout"
 - tapOn:
     id: "android:id/button1"
-- tapOn: "Home"
-- tapOn: "Back"
+- stopApp: com.unplugged.account
 
 # Verify Cloud Photos after logout
-- swipe:
-    direction: UP
-- tapOn: "Cloud Photos"
+- launchApp:
+    appId: com.unplugged.photos
 - assertVisible: "Register"
-- tapOn: "Home"
-- tapOn: "Back"
+- stopApp: com.unplugged.photos

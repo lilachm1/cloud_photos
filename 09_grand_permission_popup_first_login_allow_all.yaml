@@ -37,6 +37,7 @@ appId: com.unplugged.store
 
 # Handle password save popup
 - tapOn: "NO THANKS"
+- stopApp: com.unplugged.account
 
 # Return home
 - pressKey: Home
@@ -106,12 +107,11 @@ appId: com.unplugged.store
     point: "7%,7%"
 
 # Logout from UP Account
-- tapOn: "Home"
+- stopApp: com.unplugged.photos
 
 # Go home and logout
-- swipe:
-    direction: UP
-- tapOn: "UP Account"
+- launchApp:
+    appId: com.unplugged.account
 - waitForAnimationToEnd
 - swipe:
     direction: UP  # Extra swipe for basic user
@@ -120,13 +120,10 @@ appId: com.unplugged.store
 - tapOn: "Logout"
 - tapOn:
     id: "android:id/button1"
-- tapOn: "Home"
-- tapOn: "Back"
+- stopApp: com.unplugged.account
 
 # Verify Cloud Photos after logout
-- swipe:
-    direction: UP
-- tapOn: "Cloud Photos"
+- launchApp:
+    appId: com.unplugged.photos
 - assertVisible: "Register"
-- tapOn: "Home"
-- tapOn: "Back"
+- stopApp: com.unplugged.photos

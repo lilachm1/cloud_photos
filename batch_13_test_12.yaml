@@ -1,5 +1,4 @@
 appId: com.unplugged.store
 ---
 # Batch 13: Test 12 - Remove Sentry Tracker from UP Photos
-- clearState
 - runFlow: "12_remove_sentry_tracker_from_up_photos.yaml"

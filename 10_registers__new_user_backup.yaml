@@ -11,9 +11,8 @@ appId: com.unplugged.store
 # - Logs out from UP Account
 
 # Register to app center with new user
-- swipe:
-    direction: UP
-- tapOn: "UP Account"
+- launchApp:
+    appId: com.unplugged.account
 
 # Step 1: Register new user with random username
 - tapOn: "Register"
@@ -54,13 +53,9 @@ appId: com.unplugged.store
     index: 1
 - tapOn: "NO THANKS"
 
-- pressKey: Home
-
-- swipe:
-    direction: UP
-
-# Switch to Cloud Photos - NO CRASH!
-- tapOn: "Cloud Photos"
+# Switch to Cloud Photos
+- launchApp:
+    appId: com.unplugged.photos
 
 # Verify we're on the permission screen
 - assertVisible: "Cloud Photos needs permission to preserve your photos"
@@ -108,12 +103,11 @@ appId: com.unplugged.store
 - assertVisible: "Version: \\d+\\.\\d+\\.\\d+"
 
 # Logout from UP Account
-- tapOn: "Home"
+- stopApp: com.unplugged.photos
 
 # Go home and logout
-- swipe:
-    direction: UP
-- tapOn: "UP Account"
+- launchApp:
+    appId: com.unplugged.account
 - waitForAnimationToEnd
 - swipe:
     direction: UP  # Extra swipe for basic user
@@ -122,13 +116,10 @@ appId: com.unplugged.store
 - tapOn: "Logout"
 - tapOn:
     id: "android:id/button1"
-- tapOn: "Home"
-- tapOn: "Back"
+- stopApp: com.unplugged.account
 
 # Verify Cloud Photos after logout
-- swipe:
-    direction: UP
-- tapOn: "Cloud Photos"
+- launchApp:
+    appId: com.unplugged.photos
 - assertVisible: "Register"
-- tapOn: "Home"
-- tapOn: "Back"
+- stopApp: com.unplugged.photos

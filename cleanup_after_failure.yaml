@@ -3,11 +3,8 @@ appId: com.unplugged.store
 # Cleanup flow: runs after test failure + adb clear com.unplugged.account
 # Navigates device back to a clean state before the next test
 
-- tapOn: "Home"
-- tapOn: "Back"
-- swipe:
-    direction: UP
-- tapOn: "UP Account"
+- launchApp:
+    appId: com.unplugged.account
 - tapOn:
     text: "ALLOW"
     optional: true
@@ -17,9 +14,7 @@ appId: com.unplugged.store
 - hideKeyboard
 - tapOn: "Continue"
 - waitForAnimationToEnd
-- tapOn: "Home"
-- swipe:
-    direction: UP
-- tapOn: "Cloud Photos"
+- launchApp:
+    appId: com.unplugged.photos
 - tapOn: "Back"
-- tapOn: "Home"
+- stopApp: com.unplugged.photos

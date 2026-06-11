@@ -1,5 +1,4 @@
 appId: com.unplugged.store
 ---
 # Batch 08: Test 08 - Login Basic User
-- clearState
 - runFlow: "08_login_basic_user.yaml"

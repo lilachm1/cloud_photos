@@ -4,10 +4,8 @@ appId: com.unplugged.store
 # This test verifies that the app handles no internet connection properly during an upload flow and
 
 # Login via UP Account with Basic User credentials
-- pressKey: Home
-- swipe:
-    direction: UP
-- tapOn: "UP Account"
+- launchApp:
+    appId: com.unplugged.account
 - tapOn: "Login"
 - tapOn: "Username"
 - inputText: "tstupl497"
@@ -19,14 +17,9 @@ appId: com.unplugged.store
 # Handle password save popup
 - tapOn: "NO THANKS"
 
-# Return home
-- pressKey: Home
-
-- swipe:
-    direction: UP
-
 # Launch Cloud Photos (Ente app)
-- tapOn: "Cloud Photos"
+- launchApp:
+    appId: com.unplugged.photos
 
 # Verify permission screen
 - assertVisible: "Cloud Photos needs permission to preserve your photos"
@@ -53,9 +46,8 @@ appId: com.unplugged.store
 - tapOn: "Home"
 
 # Test offline behavior during backup
-- swipe:
-    direction: UP
-- tapOn: "Cloud Photos"
+- launchApp:
+    appId: com.unplugged.photos
 - tapOn:
     point: "93%,7%"
 - tapOn: "Start backup"
@@ -94,9 +86,8 @@ appId: com.unplugged.store
 # Test completed - logout
 
 # Go home and logout
-- swipe:
-    direction: UP
-- tapOn: "UP Account"
+- launchApp:
+    appId: com.unplugged.account
 - waitForAnimationToEnd
 - swipe:
     direction: UP  # Extra swipe for basic user
@@ -105,13 +96,10 @@ appId: com.unplugged.store
 - tapOn: "Logout"
 - tapOn:
     id: "android:id/button1"
-- tapOn: "Home"
-- tapOn: "Back"
+- stopApp: com.unplugged.account
 
 # Verify Cloud Photos after logout
-- swipe:
-    direction: UP
-- tapOn: "Cloud Photos"
+- launchApp:
+    appId: com.unplugged.photos
 - assertVisible: "Register"
-- tapOn: "Home"
-- tapOn: "Back"
+- stopApp: com.unplugged.photos

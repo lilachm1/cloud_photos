@@ -7,10 +7,8 @@ appId: com.unplugged.store
 
 
 # Launch Antivirus app (com.unplugged.antivirus)
-- tapOn: "Home"
-- swipe:
-    direction: UP
-- tapOn: "Antivirus"
+- launchApp:
+    appId: com.unplugged.antivirus
 - tapOn: "Start Scan"
 - waitForAnimationToEnd
 - tapOn: "Quick Scan"
@@ -53,6 +51,5 @@ appId: com.unplugged.store
 - scroll
 - scroll
 - assertNotVisible: "Cloud Photos"
-- tapOn: "Home"
-- tapOn: "Back"
+- stopApp: com.unplugged.antivirus
 

@@ -8,10 +8,8 @@ appId: com.unplugged.store
 # - Verify the red banner is not clickable
 
 # Login via UP Account with Basic User credentials
-- pressKey: Home
-- swipe:
-    direction: UP
-- tapOn: "UP Account"
+- launchApp:
+    appId: com.unplugged.account
 - tapOn: "Login"
 - tapOn: "Username"
 - inputText: "tstupl497"
@@ -23,13 +21,9 @@ appId: com.unplugged.store
 # Handle password save popup
 - tapOn: "NO THANKS"
 
-# Return home
-- pressKey: Home
-
-- swipe:
-    direction: UP
-# Launch Cloud Photos (Ente app)
-- tapOn: "Cloud Photos"
+# Launch Cloud Photos
+- launchApp:
+    appId: com.unplugged.photos
 
 # Verify permission screen
 - assertVisible: "Cloud photos needs permission to preserve your photos"
@@ -59,12 +53,11 @@ appId: com.unplugged.store
 - assertVisible: "29.8 GB of 10 GB used"
 - assertVisible: "0 MB free"
 
-- tapOn: "Home"
+- stopApp: com.unplugged.photos
 
 # Go home and logout
-- swipe:
-    direction: UP
-- tapOn: "UP Account"
+- launchApp:
+    appId: com.unplugged.account
 - waitForAnimationToEnd
 - swipe:
     direction: UP
@@ -73,13 +66,10 @@ appId: com.unplugged.store
 - tapOn: "Logout"
 - tapOn:
     id: "android:id/button1"
-- tapOn: "Home"
-- tapOn: "Back"
+- stopApp: com.unplugged.account
 
 # Verify Cloud Photos after logout
-- swipe:
-    direction: UP
-- tapOn: "Cloud Photos"
+- launchApp:
+    appId: com.unplugged.photos
 - assertVisible: "Register"
-- tapOn: "Home"
-- tapOn: "Back"
+- stopApp: com.unplugged.photos

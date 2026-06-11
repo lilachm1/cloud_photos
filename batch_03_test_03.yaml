@@ -1,5 +1,4 @@
 appId: com.unplugged.store
 ---
 # Batch 03: Test 03 - Main Menu General Menu
-- clearState
 - runFlow: "03_main_menu_general_menu.yaml"

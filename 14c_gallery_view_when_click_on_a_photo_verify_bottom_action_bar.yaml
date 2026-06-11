@@ -14,10 +14,8 @@ appId: com.unplugged.store
 # 10. Select all - Verify selecting all photos and can download all the photos from Cloud Photos cloud
 
 # Login via UP Account with Basic User credentials
-- pressKey: Home
-- swipe:
-    direction: UP
-- tapOn: "UP Account"
+- launchApp:
+    appId: com.unplugged.account
 - tapOn: "Login"
 - tapOn: "Username"
 - inputText: "tstupl497"
@@ -29,14 +27,9 @@ appId: com.unplugged.store
 # Handle password save popup
 - tapOn: "NO THANKS"
 
-# Return home
-- pressKey: Home
-
-- swipe:
-    direction: UP
-
 # Launch Cloud Photos (Ente app)
-- tapOn: "Cloud Photos"
+- launchApp:
+    appId: com.unplugged.photos
 
 # Verify permission screen
 - assertVisible: "Cloud Photos needs permission to preserve your photos"
@@ -172,12 +165,10 @@ appId: com.unplugged.store
 #     point: "7%,7%"
 
 # Test completed - logout
-- tapOn: "Home"
 
 # Go home and logout
-- swipe:
-    direction: UP
-- tapOn: "UP Account"
+- launchApp:
+    appId: com.unplugged.account
 - waitForAnimationToEnd
 - swipe:
     direction: UP  # Extra swipe for basic user
@@ -188,13 +179,10 @@ appId: com.unplugged.store
 - tapOn: "Logout"
 - tapOn:
     id: "android:id/button1"
-- tapOn: "Home"
-- tapOn: "Back"
+- stopApp: com.unplugged.account
 
 # Verify Cloud Photos after logout
-- swipe:
-    direction: UP
-- tapOn: "Cloud Photos"
+- launchApp:
+    appId: com.unplugged.photos
 - assertVisible: "Register"
-- tapOn: "Home"
-- tapOn: "Back"
+- stopApp: com.unplugged.photos
