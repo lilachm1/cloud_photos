@@ -1,0 +1,8 @@
+PASSED  [10/17]  Test 09a - Permission Select Photos Videos 
+PASSED  [11/17]  Test 09b - Permission Dont Allow 
+PASSED  [12/17]  Test 10 - Register New User Backup 
+FAILED  [13/17]  Test 12 - Remove Sentry Tracker 
+FAILED  [14/17]  Test 13 - Offline Error Handling 
+FAILED  [15/17]  Test 14a - Gallery View Top Menu 
+FAILED  [16/17]  Test 14b - Gallery View Bottom Action Bar 
+FAILED  [17/17]  Test 14c - Gallery View Bottom Action Bar Part 2 
